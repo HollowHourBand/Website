@@ -20,11 +20,22 @@ function esc(value) {
   })[c]);
 }
 
-/* Renders a section heading block (small label + big heading). */
+/* Small diamond-and-dots flourish, used between double rules */
+const ORNAMENT = `
+  <div class="ornament" aria-hidden="true">
+    <svg viewBox="0 0 42 14">
+      <circle cx="4" cy="7" r="1.6" fill="currentColor"/>
+      <path d="M21 1 L27 7 L21 13 L15 7 Z" fill="currentColor"/>
+      <circle cx="38" cy="7" r="1.6" fill="currentColor"/>
+    </svg>
+  </div>`;
+
+/* Renders a section heading block: small label, big heading, ornament. */
 function sectionHead(eyebrow, heading) {
   return `
     <header class="section-head reveal">
       ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
       <h2>${esc(heading)}</h2>
+      ${ORNAMENT}
     </header>`;
 }

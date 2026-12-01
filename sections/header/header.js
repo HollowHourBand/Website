@@ -1,4 +1,4 @@
-/* Header: logo + menu (fixed to the top of the page) */
+/* Header: band name + menu (fixed to the top of the page) */
 
 Sections.register("header", {
   render(content) {
@@ -9,12 +9,7 @@ Sections.register("header", {
     return `
       <header class="site-header" id="top">
         <a class="logo" href="#top" aria-label="${esc(content.band.name)} — home">
-          <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/>
-            <line x1="20" y1="20" x2="20" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <line x1="20" y1="20" x2="28" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span>${esc(content.band.name)}</span>
+          ${esc(content.band.name)}
         </a>
 
         <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">

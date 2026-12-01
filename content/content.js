@@ -18,6 +18,10 @@ window.SITE_CONTENT = {
   band: {
     name: "Hollow Hour",
     tagline: "Songs for the time between midnight and morning.",
+    // Logo on the opening screen (black). Leave "" to show the band name as text instead.
+    logo: "Images/logo-full-dark.png",
+    // Light version of the logo, shown on the black footer. Leave "" for text.
+    logoLight: "Images/logo-full-light.png",
   },
 
   /* ---------------- Top menu ---------------- */

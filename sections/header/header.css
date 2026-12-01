@@ -1,4 +1,4 @@
-/* Header: logo + menu */
+/* Header: band name + menu */
 
 .site-header {
   position: fixed;
@@ -7,40 +7,42 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px var(--gutter);
-  transition: background .3s, border-color .3s;
+  padding: 18px var(--gutter);
+  transition: background .3s, border-color .3s, padding .3s;
   border-bottom: 1px solid transparent;
 }
 .site-header.scrolled {
-  background: rgba(13, 13, 16, .85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom-color: var(--line);
+  padding-block: 12px;
+  background: rgba(243, 238, 228, .92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom-color: var(--ink);
+  box-shadow: 0 3px 0 -2px var(--ink);   /* thin second line under the border */
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   text-decoration: none;
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: .02em;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
 }
-.logo-mark { width: 28px; height: 28px; color: var(--accent); }
 
-.site-nav { display: flex; gap: 32px; }
+.site-nav { display: flex; gap: 34px; }
 .site-nav a {
   text-decoration: none;
-  font-size: .85rem;
-  font-weight: 500;
-  letter-spacing: .12em;
+  font-family: var(--font-display);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .24em;
   text-transform: uppercase;
-  color: var(--muted);
-  transition: color .2s;
+  color: var(--ink-soft);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: color .2s, border-color .2s;
 }
-.site-nav a:hover { color: var(--text); }
+.site-nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
 /* Menu button (only shown on small screens) */
 .nav-toggle {
@@ -58,7 +60,7 @@
   left: 9px;
   right: 9px;
   height: 2px;
-  background: var(--text);
+  background: var(--ink);
   transition: transform .25s;
 }
 .nav-toggle .bar:nth-child(2) { top: 15px; }
@@ -70,16 +72,16 @@
   .nav-toggle { display: block; }
   .site-nav {
     position: fixed;
-    inset: 72px 0 auto 0;
+    inset: 64px 0 auto 0;
     flex-direction: column;
     gap: 0;
-    background: var(--bg-alt);
-    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    border-bottom: 3px double var(--ink);
     transform: translateY(-8px);
     opacity: 0;
     pointer-events: none;
     transition: opacity .2s, transform .2s;
   }
   .site-nav.open { opacity: 1; transform: none; pointer-events: auto; }
-  .site-nav a { padding: 18px var(--gutter); border-top: 1px solid var(--line); }
+  .site-nav a { padding: 18px var(--gutter); border-bottom: 0; border-top: 1px solid var(--line); }
 }

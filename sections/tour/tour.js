@@ -42,7 +42,7 @@ Sections.register("tour", {
 function ticketButton(show) {
   const status = (show.status || "").trim();
   if (status.toLowerCase() === "sold out") {
-    return `<span class="status">Sold out</span>`;
+    return `<span class="status sold">Sold out</span>`;
   }
   if (show.tickets) {
     const label = status ? `Tickets · ${esc(status)}` : "Tickets";

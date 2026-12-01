@@ -20,14 +20,15 @@ css/base.css          Colours, fonts, buttons and shared layout
 js/core.js            Small helpers used by the sections
 js/main.js            Builds the page from the sections
 sections/
-  header/   header.js  header.css    Logo + menu
-  hero/     hero.js    hero.css      Opening screen with the clock
+  header/   header.js  header.css    Band name + menu
+  hero/     hero.js    hero.css      Opening screen with the logo
   music/    music.js   music.css     Featured release + release grid
   tour/     tour.js    tour.css      Tour dates
   about/    about.js   about.css     Bio + members
   contact/  contact.js contact.css   Mailing list + contact emails
-  footer/   footer.js  footer.css    Social links + copyright
-assets/               Favicon and images
+  footer/   footer.js  footer.css    Light logo, social links, copyright
+assets/               Favicon
+Images/               Logo files (logo-full-dark.png is used on the site)
 ```
 
 Each section's `.js` file holds its HTML and any behaviour; its `.css` file

@@ -1,16 +1,40 @@
-/* Footer */
+/* Footer: black band with the light logo */
 
-.site-footer { padding: 40px 0; font-size: .85rem; color: var(--muted); }
+.site-footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(56px, 8vw, 80px) 0 36px;
+  border-top: 6px double var(--paper-alt);
+}
 
 .footer-inner {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 28px;
+  text-align: center;
 }
-.footer-inner p { margin: 0; }
 
-.socials { display: flex; gap: 24px; flex-wrap: wrap; }
-.socials a { text-decoration: none; transition: color .2s; }
-.socials a:hover { color: var(--accent); }
+.footer-logo { height: 140px; width: auto; }
+.footer-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.socials { display: flex; gap: 12px 30px; flex-wrap: wrap; justify-content: center; }
+.socials a {
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: rgba(243, 238, 228, .75);
+  transition: color .2s;
+}
+.socials a:hover { color: var(--paper); }
+
+.copyright { margin: 0; font-size: .95rem; font-style: italic; color: rgba(243, 238, 228, .5); }
