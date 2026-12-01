@@ -47,10 +47,10 @@ window.SITE_CONTENT = {
 
     // The big release at the top of the music section
     featured: {
-      title: "Lanterns in the Static",
-      label: "Latest release · Single · 2026",
-      description: "Our newest single — recorded live in one room over three late nights. Replace this text with a short note about the song.",
-      cover: "",   // e.g. "assets/covers/lanterns.jpg" — leave "" for a placeholder
+      title: "Till the Grey Skies Are Gone",
+      label: "Debut album",
+      description: "Our first album. Replace this text with a short note about the record.",
+      cover: "Images/Album Cover - Till the gray skies are gone.jpg",   // leave "" for a placeholder
       links: [
         { label: "Spotify",     url: "#" },
         { label: "Apple Music", url: "#" },
@@ -59,11 +59,10 @@ window.SITE_CONTENT = {
       ],
     },
 
-    // Older releases, shown in a grid below
+    // Older releases, shown in a grid below the featured one.
+    // Empty for now — add one like this when you have it:
+    // { title: "Song Name", info: "Single · 2027", cover: "Images/song-cover.jpg", url: "https://..." },
     releases: [
-      { title: "Quiet Machines", info: "EP · 2025",       cover: "", url: "" },
-      { title: "After the Bells", info: "Single · 2025",  cover: "", url: "" },
-      { title: "Small Hours",    info: "Debut EP · 2024", cover: "", url: "" },
     ],
   },
 

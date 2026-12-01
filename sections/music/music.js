@@ -34,7 +34,7 @@ Sections.register("music", {
             </div>
           </article>
 
-          <div class="release-grid">${releases}</div>
+          ${releases ? `<div class="release-grid">${releases}</div>` : ""}
         </div>
       </section>`;
   },

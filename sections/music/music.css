@@ -37,8 +37,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
-  margin-bottom: clamp(64px, 9vw, 110px);
 }
+.feature-release:not(:last-child) { margin-bottom: clamp(64px, 9vw, 110px); }
 .feature-release > .cover { box-shadow: 10px 10px 0 -1px var(--paper), 10px 10px 0 0 var(--ink); }
 .feature-body h3 {
   font-size: clamp(2rem, 4.5vw, 3rem);
