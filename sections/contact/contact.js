@@ -5,9 +5,12 @@ Sections.register("contact", {
     const ml = content.mailingList;
     const contact = content.contact;
 
+    // Each entry is an email address or a plain link
     const emails = contact.emails.map(e => `
       <dt>${esc(e.label)}</dt>
-      <dd><a href="mailto:${esc(e.email)}">${esc(e.email)}</a></dd>`).join("");
+      <dd>${e.email
+        ? `<a href="mailto:${esc(e.email)}">${esc(e.email)}</a>`
+        : `<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.text || e.url)}</a>`}</dd>`).join("");
 
     return `
       <section class="section section-alt" id="contact">

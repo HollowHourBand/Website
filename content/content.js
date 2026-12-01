@@ -9,7 +9,6 @@
    - Keep the comma at the end of each line / item.
    - To add an item to a list (a show, a release, a member...),
      copy one { ... }, block, paste it below, and edit it.
-   - Links you don't have yet can stay as "#".
    ================================================================== */
 
 window.SITE_CONTENT = {
@@ -17,7 +16,7 @@ window.SITE_CONTENT = {
   /* ---------------- The band ---------------- */
   band: {
     name: "Hollow Hour",
-    tagline: "Songs for the time between midnight and morning.",
+    tagline: "Progressive metal from Copenhagen, Denmark.",
     // Logo on the opening screen (black). Leave "" to show the band name as text instead.
     logo: "Images/logo-full-dark.png",
     // Light version of the logo, shown on the black footer. Leave "" for text.
@@ -35,7 +34,7 @@ window.SITE_CONTENT = {
 
   /* ---------------- Opening screen ---------------- */
   hero: {
-    eyebrow: "New single out now",
+    eyebrow: "Debut album out now",
     primaryButton: "Listen now",
     secondaryButton: "See tour dates",
   },
@@ -48,14 +47,28 @@ window.SITE_CONTENT = {
     // The big release at the top of the music section
     featured: {
       title: "Till the Grey Skies Are Gone",
-      label: "Debut album",
-      description: "Our first album. Replace this text with a short note about the record.",
+      label: "Debut album · 20 January 2023",
+      description: "Hollow Hour's first full-length album: ten songs written during and after two years of lockdown, full of shifting tempos and rhythms, heavy guitars and big melodic choruses.",
+      credits: "Produced by Claudio Andersen and Nicklas Sonne · Mixed and mastered by Chris Kreutzfeldt",
       cover: "Images/Album Cover - Till the gray skies are gone.jpg",   // leave "" for a placeholder
+      // Track list, in order. Delete all lines to hide it.
+      tracks: [
+        "I Am No God",
+        "I Got the Knife",
+        "Cipher",
+        "Deafening",
+        "Ember",
+        "The Canyon",
+        "Summer Sun",
+        "Gemini",
+        "The Mirage",
+        "Neon",
+      ],
+      // Listening links shown as buttons. Add more (Apple Music, Bandcamp...) the same way.
       links: [
-        { label: "Spotify",     url: "#" },
-        { label: "Apple Music", url: "#" },
-        { label: "Bandcamp",    url: "#" },
-        { label: "YouTube",     url: "#" },
+        { label: "Spotify",    url: "https://open.spotify.com/artist/18qlUkBL34VoWJcpotabUO" },
+        { label: "SoundCloud", url: "https://soundcloud.com/hollowhour" },
+        { label: "Music video", url: "https://www.youtube.com/watch?v=5Mu2EtUSbqQ" },
       ],
     },
 
@@ -70,17 +83,14 @@ window.SITE_CONTENT = {
   tour: {
     eyebrow: "Live",
     heading: "Tour dates",
-    emptyText: "No shows announced right now — sign up below to hear first.",
+    emptyText: "No shows announced right now — follow us on Facebook to hear about the next one first.",
 
-    // date:    "YYYY-MM-DD"  (past shows are hidden automatically)
+    // Add shows like this (past shows are hidden automatically):
+    // { date: "2027-03-05", city: "Copenhagen, DK", venue: "Venue Name", tickets: "https://...", status: "" },
+    // date:    "YYYY-MM-DD"
     // tickets: link to the ticket page, or "" if not on sale yet
     // status:  "" or "sold out" or "few left"
     shows: [
-      { date: "2027-01-23", city: "Copenhagen, DK", venue: "Venue Name", tickets: "#", status: "" },
-      { date: "2027-02-06", city: "Aarhus, DK",     venue: "Venue Name", tickets: "#", status: "few left" },
-      { date: "2027-02-14", city: "Berlin, DE",     venue: "Venue Name", tickets: "#", status: "" },
-      { date: "2027-02-20", city: "Hamburg, DE",    venue: "Venue Name", tickets: "",  status: "sold out" },
-      { date: "2027-03-05", city: "Stockholm, SE",  venue: "Venue Name", tickets: "",  status: "" },
     ],
   },
 
@@ -88,16 +98,19 @@ window.SITE_CONTENT = {
   about: {
     eyebrow: "The band",
     heading: "About",
-    lead: "Hollow Hour is a band that writes for the quiet stretch of night when everything feels a little closer to the surface.",
+    lead: "Hollow Hour is a progressive metal band from the outskirts of Copenhagen, Denmark.",
     // Each text in this list becomes its own paragraph
     paragraphs: [
-      "Replace this with your story: where you're from, how you started, what you sound like and who you sound a bit like. Two or three short paragraphs work best.",
+      "The band's roots are in the small Danish town of Køge, where three musicians came together in 2015, playing club shows and writing demos under the name Mosaik. When a fourth member joined, the quartet became Hollow Hour.",
+      "Heavy, progressive guitars and powerful drumming meet melodic, catchy choruses in a modern sound of its own. After a string of singles in 2022, the band released its debut album, Till the Grey Skies Are Gone, in January 2023.",
+      "Today, singer Jonas is the only original member left. He has recently been joined by Daniele on guitar, Josh on bass and Rasmus on drums — a new lineup ready for the next chapter of Hollow Hour.",
     ],
+    // Band members, shown as a list next to the bio. Remove all lines to hide it.
     members: [
-      { name: "Member Name", role: "Vocals, guitar" },
-      { name: "Member Name", role: "Guitar" },
-      { name: "Member Name", role: "Bass" },
-      { name: "Member Name", role: "Drums" },
+      { name: "Jonas",   role: "Vocals" },
+      { name: "Daniele", role: "Guitar" },
+      { name: "Josh",    role: "Bass" },
+      { name: "Rasmus",  role: "Drums" },
     ],
   },
 
@@ -118,18 +131,18 @@ window.SITE_CONTENT = {
   /* ---------------- Contact ---------------- */
   contact: {
     heading: "Contact",
+    // Each entry is either an email:  { label: "Booking", email: "booking@yourband.com" },
+    // or a link:                      { label: "...", url: "https://...", text: "Link text" },
     emails: [
-      { label: "Booking", email: "booking@example.com" },
-      { label: "Press",   email: "press@example.com" },
-      { label: "General", email: "hello@example.com" },
+      { label: "Booking & press", url: "https://www.facebook.com/HollowHourMusic", text: "Message us on Facebook" },
     ],
   },
 
   /* ---------------- Social media (shown in the footer) ---------------- */
   socials: [
-    { label: "Instagram", url: "#" },
-    { label: "TikTok",    url: "#" },
-    { label: "YouTube",   url: "#" },
-    { label: "Spotify",   url: "#" },
+    { label: "Facebook",   url: "https://www.facebook.com/HollowHourMusic" },
+    { label: "Spotify",    url: "https://open.spotify.com/artist/18qlUkBL34VoWJcpotabUO" },
+    { label: "SoundCloud", url: "https://soundcloud.com/hollowhour" },
+    { label: "YouTube",    url: "https://www.youtube.com/watch?v=5Mu2EtUSbqQ" },
   ],
 };

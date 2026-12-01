@@ -49,4 +49,7 @@
 }
 .member-role { color: var(--muted); font-style: italic; text-align: right; }
 
+/* No members listed: single centred column */
+.about-solo { grid-template-columns: minmax(0, 760px); justify-content: center; }
+
 @media (max-width: 820px) { .about { grid-template-columns: 1fr; } }

@@ -30,6 +30,10 @@ Sections.register("music", {
               <p class="eyebrow">${esc(f.label)}</p>
               <h3>${esc(f.title)}</h3>
               <p>${esc(f.description)}</p>
+              ${f.tracks && f.tracks.length
+                ? `<ol class="tracklist">${f.tracks.map(t => `<li>${esc(t)}</li>`).join("")}</ol>`
+                : ""}
+              ${f.credits ? `<p class="credits">${esc(f.credits)}</p>` : ""}
               <div class="stream-links">${links}</div>
             </div>
           </article>
