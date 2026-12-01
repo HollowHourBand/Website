@@ -1,0 +1,16 @@
+/* Footer */
+
+.site-footer { padding: 40px 0; font-size: .85rem; color: var(--muted); }
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-inner p { margin: 0; }
+
+.socials { display: flex; gap: 24px; flex-wrap: wrap; }
+.socials a { text-decoration: none; transition: color .2s; }
+.socials a:hover { color: var(--accent); }
