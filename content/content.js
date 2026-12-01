@@ -34,7 +34,8 @@ window.SITE_CONTENT = {
 
   /* ---------------- Opening screen ---------------- */
   hero: {
-    eyebrow: "Debut album out now",
+    // Small line above the logo, e.g. "New single out now". Leave "" to hide it.
+    eyebrow: "",
     primaryButton: "Listen now",
     secondaryButton: "See tour dates",
   },

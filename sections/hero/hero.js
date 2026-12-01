@@ -14,7 +14,7 @@ Sections.register("hero", {
         <div class="hero-frame" aria-hidden="true"></div>
 
         <div class="hero-content">
-          <p class="eyebrow">${esc(content.hero.eyebrow)}</p>
+          ${content.hero.eyebrow ? `<p class="eyebrow">${esc(content.hero.eyebrow)}</p>` : ""}
           ${title}
           <p class="hero-sub">${esc(band.tagline)}</p>
           <div class="hero-actions">
