@@ -56,6 +56,9 @@ never see the bar and always get the original design.
 - The **Logo** menu in the bar swaps the logo for 3D versions: "3D in the design's
   colour" (matches each design), fixed 3D colours, or stone materials (granite,
   marble, sandstone, tablets...). Links can include it, e.g. `?design=occult&logo=3d`.
+- The **Glow** menu adds a glow around the logo: like the design, none, a colour
+  (white, gold, ember red, green, ice blue, violet) or a slowly pulsing version,
+  e.g. `?design=monolith&logo=3d&glow=red-pulse`.
   The 3D logos are made by `tools/build-stone-logo.ps1`; `tools/logo-lab.html`
   (open via the local preview server) shows all designs with one logo side by side.
 - The **×** hides the bar again on that device.

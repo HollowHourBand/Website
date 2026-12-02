@@ -42,14 +42,15 @@
 <header>
   <h1>Logo lab <span>— every design with the chosen logo</span></h1>
   <div class="logos" id="logos">Loading…</div>
+  <div class="logos" id="glows" style="margin-top:8px"></div>
   <p class="note">Click a design to see it bigger. The same choices are in the "Logo" menu of the design preview bar on the site (?designs).</p>
 </header>
 <main id="grid"></main>
 <div class="big" id="big"><div class="frame"><iframe title="Enlarged design"></iframe></div></div>
 
 <script>
-  let logo = "3d";
-  try { logo = localStorage.getItem("logo-lab") || logo; } catch (e) {}
+  let logo = "3d", glow = "auto";
+  try { logo = localStorage.getItem("logo-lab") || logo; glow = localStorage.getItem("logo-lab-glow") || glow; } catch (e) {}
 
   const HIDE_BAR = "html{scrollbar-width:none} .design-bar{display:none!important} html.design-bar-on body{padding-top:0!important} html.design-bar-on .site-header{top:0!important}";
 
@@ -60,6 +61,7 @@
         const s = doc.createElement("style"); s.id = "lab-style"; s.textContent = HIDE_BAR; doc.head.appendChild(s);
       }
       frame.contentWindow.hhDesignPreview.setLogo(logo);
+      frame.contentWindow.hhDesignPreview.setGlow(glow);
     } catch (e) { /* frame not ready */ }
   }
 
@@ -69,18 +71,18 @@
     });
   }
 
-  function buildButtons(logos) {
-    const el = document.getElementById("logos");
-    let html = "", group = null;
-    for (const l of logos) {
+  // One row of buttons; onPick(id) is called with the chosen id
+  function buildButtons(elId, label, list, selected, onPick) {
+    const el = document.getElementById(elId);
+    let html = `<span class="group" style="margin-left:0;color:#ffb648">${label}</span>`, group = null;
+    for (const l of list) {
       if (l.group !== group) { group = l.group; if (group) html += `<span class="group">${group}</span>`; }
-      html += `<button type="button" data-id="${l.id}" aria-pressed="${l.id === logo}">${l.name}</button>`;
+      html += `<button type="button" data-id="${l.id}" aria-pressed="${l.id === selected}">${l.name}</button>`;
     }
     el.innerHTML = html;
     el.onclick = e => {
       const b = e.target.closest("button"); if (!b) return;
-      logo = b.dataset.id;
-      try { localStorage.setItem("logo-lab", logo); } catch (err) {}
+      onPick(b.dataset.id);
       el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
       document.querySelectorAll("iframe").forEach(prepare);
     };
@@ -90,13 +92,13 @@
     const grid = document.getElementById("grid");
     grid.innerHTML = designs.map((d, i) => `
       <figure>
-        <div class="frame" data-design="${d.id}"><iframe title="${d.name}" src="../?design=${d.id}&logo=${logo}"></iframe></div>
+        <div class="frame" data-design="${d.id}"><iframe title="${d.name}" src="../?design=${d.id}&logo=${logo}&glow=${glow}"></iframe></div>
         <figcaption>${i + 1}. ${d.name} <small>(${d.id})</small></figcaption>
       </figure>`).join("");
     grid.querySelectorAll("iframe").forEach(f => f.addEventListener("load", () => prepare(f)));
     grid.addEventListener("click", e => {
       const f = e.target.closest(".frame"); if (!f) return;
-      bigFrame.src = `../?design=${f.dataset.design}&logo=${logo}`;
+      bigFrame.src = `../?design=${f.dataset.design}&logo=${logo}&glow=${glow}`;
       big.classList.add("open");
       requestAnimationFrame(scaleFrames);
     });
@@ -115,7 +117,8 @@
   probe.src = "../?designs";
   probe.onload = () => {
     const api = probe.contentWindow.hhDesignPreview;
-    buildButtons(api.logos);
+    buildButtons("logos", "Logo", api.logos, logo, id => { logo = id; try { localStorage.setItem("logo-lab", id); } catch (e) {} });
+    buildButtons("glows", "Glow", api.glows, glow, id => { glow = id; try { localStorage.setItem("logo-lab-glow", id); } catch (e) {} });
     buildGrid(api.designs);
     probe.remove();
   };

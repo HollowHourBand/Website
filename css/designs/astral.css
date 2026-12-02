@@ -101,7 +101,8 @@ h3 { font-weight: 400; }
   background: radial-gradient(circle, rgba(120, 140, 255, .2) 0%, rgba(120, 90, 220, .08) 40%, transparent 70%);
 }
 .hero-frame::after { display: none; }
-.hero-logo img { filter: invert(1) drop-shadow(0 0 24px rgba(169, 187, 255, .55)); }
+.hero-logo img { filter: invert(1); }
+.hero-logo { filter: drop-shadow(0 0 24px rgba(169, 187, 255, .55)); }   /* glow around the logo */
 .hero-sub { font-family: var(--font-display); font-style: normal; font-weight: 300; font-size: clamp(.9rem, 2vw, 1.1rem); letter-spacing: .35em; text-transform: uppercase; color: var(--ink-soft); }
 .scroll-cue { border-color: var(--ink-soft); }
 .scroll-cue span { background: var(--ink-soft); }

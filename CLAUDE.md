@@ -25,7 +25,11 @@ Copenhagen, Denmark. Static HTML/CSS/JS site, hosted from the GitHub repo
   styles, and is listed in `DESIGNS` at the top of `js/designs.js` (with `logo3d`,
   the 3D logo colour that matches it). The bar's **Logo** menu (`LOGOS`, `?logo=`)
   swaps the hero logo for a 3D/stone version; `css/design-switcher.css` then
-  switches off the designs' own logo recolouring (masks/filters). Designs must
+  switches off the designs' own logo recolouring (masks/filters). The **Glow**
+  menu (`GLOWS`, `?glow=`) sets a `filter: drop-shadow` glow on `.hero-logo` (the
+  `<h1>`, not the `<img>`), optionally pulsing. Designs must put their own logo
+  glow on `.hero-logo` too (as nocturne/terminal/occult/astral do), so it survives
+  logo swaps and the "No glow" option can remove it. Designs must
   work with the existing markup (CSS only), on desktop and phone. Current ones:
   nocturne, zine, swiss, greyskies, monolith, vinyl, blueprint, terminal, occult
   ("Sigil"), broadsheet, riso, astral. To recolour the logo in a design, use it as

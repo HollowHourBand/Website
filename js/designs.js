@@ -9,7 +9,8 @@
      (e.g. https://hollowhour.band/?designs) to show the menu.
      The menu then stays on, on that device, until its × is clicked.
    - ?design=nocturne opens straight into one design (and shows the menu);
-     add &logo=stone-marble to pick a logo too. "Copy link" builds these.
+     add &logo=stone-marble to pick a logo and &glow=gold for a glow around it.
+     "Copy link" builds these.
 
    Each design is one CSS file in css/designs/ that restyles the whole
    page. To add a design: create css/designs/<id>.css and add a line
@@ -57,20 +58,42 @@
     { id: "stone-gilded",    name: "Gilded limestone tablet", group: "Stone" },
   ];
 
+  // Glow around the logo. "auto" = whatever the design does (Nocturne, Terminal,
+  // Sigil and Astral glow; the others don't). rgb = glow colour.
+  const GLOWS = [
+    { id: "auto",        name: "Like the design", group: "" },
+    { id: "none",        name: "No glow",         group: "" },
+    { id: "white",       name: "White",       rgb: "255, 255, 255", group: "Colours" },
+    { id: "gold",        name: "Gold",        rgb: "235, 180, 80",  group: "Colours" },
+    { id: "red",         name: "Ember red",   rgb: "235, 45, 30",   group: "Colours" },
+    { id: "green",       name: "Green",       rgb: "80, 255, 140",  group: "Colours" },
+    { id: "blue",        name: "Ice blue",    rgb: "140, 185, 255", group: "Colours" },
+    { id: "violet",      name: "Violet",      rgb: "190, 130, 255", group: "Colours" },
+    { id: "gold-pulse",  name: "Gold, pulsing",      rgb: "235, 180, 80",  pulse: true, group: "Slowly pulsing" },
+    { id: "red-pulse",   name: "Ember red, pulsing", rgb: "235, 45, 30",   pulse: true, group: "Slowly pulsing" },
+    { id: "blue-pulse",  name: "Ice blue, pulsing",  rgb: "140, 185, 255", pulse: true, group: "Slowly pulsing" },
+    { id: "white-pulse", name: "White, pulsing",     rgb: "255, 255, 255", pulse: true, group: "Slowly pulsing" },
+  ];
+
   const KEY_ON = "hh-design-preview";
   const KEY_DESIGN = "hh-design";
   const KEY_LOGO = "hh-logo";
+  const KEY_GLOW = "hh-glow";
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
 
   const params = new URLSearchParams(location.search);
-  if (params.has("designs") || params.has("design") || params.has("logo")) store.set(KEY_ON, "on");
+  if (params.has("designs") || params.has("design") || params.has("logo") || params.has("glow")) store.set(KEY_ON, "on");
   if (store.get(KEY_ON) !== "on") return;           // normal visitors: nothing changes
 
   const knownDesign = id => DESIGNS.some(d => d.id === id);
   const knownLogo = id => LOGOS.some(l => l.id === id);
+  const knownGlow = id => GLOWS.some(g => g.id === id);
+  let glow = params.get("glow");
+  if (!knownGlow(glow)) glow = store.get(KEY_GLOW);
+  if (!knownGlow(glow)) glow = "auto";
   let current = params.get("design");
   if (!knownDesign(current)) current = store.get(KEY_DESIGN);
   if (!knownDesign(current)) current = "original";
@@ -93,7 +116,25 @@
     url.searchParams.delete("designs");
     url.searchParams.set("design", current);
     if (logo === "flat") url.searchParams.delete("logo"); else url.searchParams.set("logo", logo);
+    if (glow === "auto") url.searchParams.delete("glow"); else url.searchParams.set("glow", glow);
     return url;
+  }
+
+  // Glow: colour as a CSS variable, styles in css/design-switcher.css
+  function applyGlow() {
+    const g = GLOWS.find(x => x.id === glow);
+    root.dataset.glow = glow;
+    root.classList.toggle("glow-custom", !!g.rgb && !g.pulse);
+    root.classList.toggle("glow-pulse", !!g.pulse);
+    if (g.rgb) root.style.setProperty("--logo-glow-rgb", g.rgb);
+    else root.style.removeProperty("--logo-glow-rgb");
+  }
+  function setGlow(id) {
+    glow = id;
+    store.set(KEY_GLOW, id);
+    history.replaceState(null, "", shareUrl());
+    applyGlow();
+    updateBar();
   }
 
   // Swap the design stylesheet (new one first, old one removed once loaded, to avoid a flash)
@@ -145,9 +186,9 @@
 
   // ---------- The menu bar ----------
   let bar;
-  function logoOptions() {
+  function options(list) {
     let html = "", group = null;
-    for (const l of LOGOS) {
+    for (const l of list) {
       if (l.group !== group) {
         if (group) html += "</optgroup>";
         if (l.group) html += `<optgroup label="${l.group}">`;
@@ -175,7 +216,11 @@
       <button type="button" class="db-btn db-next" aria-label="Next design">&rsaquo;</button>
       <label class="db-logo-wrap">
         <span class="db-logo-label">Logo</span>
-        <select class="db-logo">${logoOptions()}</select>
+        <select class="db-logo">${options(LOGOS)}</select>
+      </label>
+      <label class="db-glow-wrap">
+        <span class="db-logo-label">Glow</span>
+        <select class="db-glow">${options(GLOWS)}</select>
       </label>
       <span class="db-note"></span>
       <button type="button" class="db-btn db-copy">Copy link</button>
@@ -190,6 +235,7 @@
     bar.querySelector(".db-next").addEventListener("click", () => step(1));
     bar.querySelector(".db-select").addEventListener("change", e => apply(e.target.value));
     bar.querySelector(".db-logo").addEventListener("change", e => setLogo(e.target.value));
+    bar.querySelector(".db-glow").addEventListener("change", e => setGlow(e.target.value));
 
     bar.querySelector(".db-copy").addEventListener("click", async e => {
       const btn = e.currentTarget;
@@ -208,6 +254,7 @@
       store.set(KEY_ON, null);
       store.set(KEY_DESIGN, null);
       store.set(KEY_LOGO, null);
+      store.set(KEY_GLOW, null);
       location.href = location.pathname;            // back to the normal site
     });
 
@@ -220,12 +267,14 @@
     const d = DESIGNS.find(x => x.id === current);
     bar.querySelector(".db-select").value = current;
     bar.querySelector(".db-logo").value = logo;
+    bar.querySelector(".db-glow").value = glow;
     bar.querySelector(".db-note").textContent = d.note;
   }
 
   // Lets tools/logo-lab.html drive the preview inside its frames
-  window.hhDesignPreview = { setDesign: apply, setLogo, designs: DESIGNS, logos: LOGOS };
+  window.hhDesignPreview = { setDesign: apply, setLogo, setGlow, designs: DESIGNS, logos: LOGOS, glows: GLOWS };
 
+  applyGlow();
   apply(current);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", buildBar);

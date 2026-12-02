@@ -63,7 +63,8 @@ h3 { font-weight: 500; }
 .hero { background: radial-gradient(ellipse 60% 50% at 50% 45%, #1f1b16 0%, #0c0c0e 72%); }
 .hero-frame { inset: 96px clamp(18px, 4vw, 48px) clamp(18px, 4vw, 48px); border: 1px solid rgba(194, 155, 94, .4); }
 .hero-frame::after { inset: 10px; border-color: rgba(194, 155, 94, .15); }
-.hero-logo img { filter: invert(1) drop-shadow(0 0 34px rgba(194, 155, 94, .28)); }
+.hero-logo img { filter: invert(1); }
+.hero-logo { filter: drop-shadow(0 0 34px rgba(194, 155, 94, .28)); }   /* glow around the logo */
 .hero-sub {
   font-family: var(--font-display);
   font-style: normal;
