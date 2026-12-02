@@ -34,7 +34,9 @@ Copenhagen, Denmark. Static HTML/CSS/JS site, hosted from the GitHub repo
   nocturne, zine, swiss, greyskies, monolith, vinyl, blueprint, terminal, occult
   ("Sigil"), broadsheet, riso, astral, carrion ("Carrion Dawn", named after the
   2027 album; based only on the words' meaning, first light over the fallen, not
-  on any album artwork, which must stay unshown until the band releases it). To recolour the logo in a design, use it as
+  on any album artwork, which must stay unshown until the band releases it),
+  dirtysecret ("Dirty Secret", a joke design with one member's face everywhere;
+  see the photo exception under Privacy). To recolour the logo in a design, use it as
   a CSS mask on the `<img>` (`object-position: -99999px` hides the original pixels,
   `background` sets the colour; see terminal.css). When the band picks one, fold it
   into `css/base.css` + the section CSS rather than keeping it as an override.
@@ -130,6 +132,10 @@ published site, now or in the future. Before every commit and push:
   content, docs such as this file, code comments, commit messages, the Git author
   name) use first names only, or none. Credits for outside people who are publicly
   credited on the album (e.g. producers) are fine.
+- **Photo exception (approved by the user, Dec 2026):** `Images/dirty-secret-*.png`
+  are made from a photo of one band member that is already public elsewhere,
+  for the "Dirty Secret" joke design. Don't name him anywhere. Any other photo of
+  a person still needs the band's explicit OK first.
 - **Images:** check new photos/artwork for metadata (EXIF/XMP: GPS location, camera
   owner, author names, file paths) and strip it before committing.
 - **Config/tool files** (e.g. `.claude/launch.json`, scripts) must use relative paths only.

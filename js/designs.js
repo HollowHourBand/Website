@@ -37,6 +37,7 @@
     { id: "riso",      name: "Riso Print",  logo3d: "blue",  note: "Two-colour gig poster: riso blue and fluorescent pink, mis-registered prints, pink duotone covers." },
     { id: "astral",    name: "Astral",      logo3d: "white", note: "Cosmic prog: navy starfield, planet orbits around a glowing logo, thin spaced-out capitals." },
     { id: "carrion",   name: "Carrion Dawn", logo3d: "ivory", note: "First light over the fallen: night bleeding into a blood-red sunrise, crows circling, bone-white type." },
+    { id: "dirtysecret", name: "Dirty Secret", logo3d: "black", note: "A joke: one face, EVERYWHERE. Rainbows, spinning, raining faces. You have been warned." },
   ];
 
   // Logo versions. "flat" = the normal logo, as each design styles it.
