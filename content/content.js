@@ -108,16 +108,16 @@ window.SITE_CONTENT = {
     paragraphs: [
       "The band's roots are in the small Danish town of Køge, where three musicians came together in 2015, playing club shows and writing demos under the name Mosaik. When a fourth member joined, the quartet became Hollow Hour.",
       "Heavy, progressive guitars and powerful drumming meet melodic, catchy choruses in a modern sound of its own. After a string of singles in 2022, the band released its debut album, Till the Grey Skies Are Gone, in January 2023.",
-      "Today, singer Jonas is the only original member left. He has recently been joined by Daniele on guitar, Josh on bass and Rasmus on drums — a new lineup ready for the next chapter of Hollow Hour.",
+      "Today, Jonas is the only original member left. He has recently been joined by Daniele on guitar, Josh on bass and Rasmus on drums — a new lineup ready for the next chapter of Hollow Hour.",
     ],
     // Band members, shown as a list next to the bio. Remove all lines to hide it.
     // Full names are allowed HERE ONLY (keep each member on one line like below).
     // Everywhere else on the site, use first names.
     members: [
-      { name: "Jonas",   role: "Vocals" },
-      { name: "Daniele", role: "Guitar" },
-      { name: "Josh",    role: "Bass" },
-      { name: "Rasmus",  role: "Drums" },
+      { name: "Jonas Høyrup Larsen",   role: "Vocals" },
+      { name: "Daniele Cozzolino",     role: "Guitar" },
+      { name: "Josh Sam Cergas",       role: "Bass" },
+      { name: "Rasmus Traub Nielsen",  role: "Drums" },
     ],
   },
 

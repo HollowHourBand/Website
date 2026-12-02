@@ -35,7 +35,7 @@
 .members li {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
   padding: 16px 4px;
 }
@@ -47,7 +47,23 @@
   text-transform: uppercase;
   letter-spacing: .1em;
 }
+.member-name { flex: 1; }
 .member-role { color: var(--muted); font-style: italic; text-align: right; }
+
+/* small black instrument silhouette in its own column before the name,
+   so the icons line up whatever the name or role is */
+.member-icon-cell {
+  flex: none;
+  width: 26px;
+  display: grid;
+  place-items: center;
+}
+.member-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ink);
+  overflow: visible;
+}
 
 /* No members listed: single centred column */
 .about-solo { grid-template-columns: minmax(0, 760px); justify-content: center; }
