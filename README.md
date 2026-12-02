@@ -40,3 +40,22 @@ holds its styles.
   (copy an existing one), then add its `<link>`, `<script>` and
   `<div data-section="<name>">` lines to `index.html`.
 - **Change colours or fonts:** edit the variables at the top of `css/base.css`.
+
+## Previewing the site
+
+Opening `index.html` directly works. For a local web server (closer to how it runs
+online), from the project folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1
+```
+
+then open http://localhost:8080/ (Ctrl+C to stop).
+
+## Tools
+
+- `tools/serve.ps1`: the local preview server above.
+- `tools/build-logo.ps1`: rebuilds the logo files in `Images/` from the original
+  `Images/LOGO.png` by writing "HOLLOW HOUR" into the gap of the H. Run it without
+  options for a preview (`Images/preview.png`), add `-Final` to overwrite the logo
+  files. Options at the top of the script change the font, text and size.
