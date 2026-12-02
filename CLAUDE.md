@@ -32,7 +32,9 @@ Copenhagen, Denmark. Static HTML/CSS/JS site, hosted from the GitHub repo
   logo swaps and the "No glow" option can remove it. Designs must
   work with the existing markup (CSS only), on desktop and phone. Current ones:
   nocturne, zine, swiss, greyskies, monolith, vinyl, blueprint, terminal, occult
-  ("Sigil"), broadsheet, riso, astral. To recolour the logo in a design, use it as
+  ("Sigil"), broadsheet, riso, astral, carrion ("Carrion Dawn", named after the
+  2027 album; based only on the words' meaning, first light over the fallen, not
+  on any album artwork, which must stay unshown until the band releases it). To recolour the logo in a design, use it as
   a CSS mask on the `<img>` (`object-position: -99999px` hides the original pixels,
   `background` sets the colour; see terminal.css). When the band picks one, fold it
   into `css/base.css` + the section CSS rather than keeping it as an override.
