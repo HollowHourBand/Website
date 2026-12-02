@@ -1,0 +1,129 @@
+/* ==========================================================
+   Design: NOCTURNE
+   Dark and cinematic. Black velvet background, warm ivory type,
+   antique gold details, Roman capitals. Everything is centred,
+   like a film poster or a concert-hall programme.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap");
+
+:root {
+  --paper: #0c0c0e;
+  --paper-alt: #121215;
+  --card: #17171b;
+  --ink: #ece6da;
+  --ink-soft: #bdb5a8;
+  --muted: #857d71;
+  --line: #2a2a30;
+  --accent: #c29b5e;          /* antique gold */
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+}
+
+body { font-size: 20px; }
+/* dark vignette instead of paper grain */
+body::after {
+  mix-blend-mode: normal;
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0, 0, 0, .55) 100%);
+}
+::selection { background: var(--accent); color: #0c0c0e; }
+
+h2 { font-weight: 500; letter-spacing: .28em; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+h3 { font-weight: 500; }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+.ornament { color: var(--accent); }
+.ornament::before,
+.ornament::after { height: 1px; border-top-width: 1px; border-bottom: 0; }
+
+.btn { font-weight: 500; border-radius: 0; border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #0c0c0e; }
+.btn-primary:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+.btn-ghost { color: var(--accent); }
+.btn-ghost:hover { background: var(--accent); color: #0c0c0e; }
+
+.section + .section { border-top: 0; }
+
+/* Header */
+.site-header.scrolled {
+  background: rgba(12, 12, 14, .86);
+  border-bottom-color: var(--line);
+  box-shadow: none;
+}
+.site-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Hero: glowing logo in a thin gold frame */
+.hero { background: radial-gradient(ellipse 60% 50% at 50% 45%, #1f1b16 0%, #0c0c0e 72%); }
+.hero-frame { inset: 96px clamp(18px, 4vw, 48px) clamp(18px, 4vw, 48px); border: 1px solid rgba(194, 155, 94, .4); }
+.hero-frame::after { inset: 10px; border-color: rgba(194, 155, 94, .15); }
+.hero-logo img { filter: invert(1) drop-shadow(0 0 34px rgba(194, 155, 94, .28)); }
+.hero-sub {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: .85rem;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.scroll-cue { border-color: var(--accent); }
+.scroll-cue span { background: var(--accent); }
+
+/* Music: stacked and centred */
+.cover { border-color: var(--line); }
+.feature-release { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.feature-release > .cover {
+  width: min(460px, 100%);
+  border: 0;
+  box-shadow: 0 0 0 1px var(--line), 0 40px 90px -30px #000;
+}
+.feature-body p:not(.eyebrow) { margin-inline: auto; }
+.tracklist { margin-inline: auto; text-align: left; border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.stream-links { justify-content: center; }
+.chip { border-color: var(--line); border-radius: 0; font-weight: 500; }
+.chip:hover { background: var(--accent); color: #0c0c0e; border-color: var(--accent); }
+.release-grid { border-top: 1px solid var(--line); box-shadow: none; }
+
+/* Tour */
+.shows { border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.shows-empty { font-size: 1.25rem; }
+
+/* About: centred bio, members as four columns */
+.about { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.about-text p { margin-inline: auto; }
+.about-text .lead::first-letter { float: none; font: inherit; margin: 0; }
+.members {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+.members li { flex-direction: column; justify-content: flex-start; gap: 10px; padding: 28px 10px; text-align: center; }
+.members li + li { border-top: 0; border-left: 1px solid var(--line); }
+.member-icon-cell { width: auto; }
+.member-icon { width: 34px; height: 34px; color: var(--accent); }
+.member-name { flex: none; font-size: .85rem; font-weight: 500; }
+.member-role { text-align: center; }
+@media (max-width: 720px) {
+  .members { grid-template-columns: 1fr 1fr; }
+  .members li:nth-child(3) { border-left: 0; }
+  .members li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* Contact: centred */
+.contact { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; max-width: 760px; }
+.signup { margin-inline: auto; }
+.signup input { border-color: var(--line); border-radius: 0; }
+.contact-list { width: 100%; border: 1px solid var(--accent); outline-color: rgba(194, 155, 94, .25); background: transparent; }
+.contact-list a { border-color: var(--line); }
+
+/* Footer */
+.site-footer { background: #050506; border-top: 1px solid var(--line); }
+.socials a:hover { color: var(--accent); }

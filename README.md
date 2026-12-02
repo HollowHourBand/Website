@@ -17,8 +17,11 @@ on the release in `content/content.js`.
 index.html            Page skeleton: lists the sections in order
 content/content.js    ALL texts and data (edit this)
 css/base.css          Colours, fonts, buttons and shared layout
+css/designs/          Alternative designs for the design preview (one file each)
+css/design-switcher.css  Styles of the design preview bar
 js/core.js            Small helpers used by the sections
 js/main.js            Builds the page from the sections
+js/designs.js         Design preview bar (list of designs is at the top)
 sections/
   header/   header.js  header.css    Band name + menu
   hero/     hero.js    hero.css      Opening screen with the logo
@@ -40,6 +43,19 @@ holds its styles.
   (copy an existing one), then add its `<link>`, `<script>` and
   `<div data-section="<name>">` lines to `index.html`.
 - **Change colours or fonts:** edit the variables at the top of `css/base.css`.
+
+## Trying out other designs
+
+Add `?designs` to the address (e.g. https://hollowhour.band/?designs or
+http://localhost:8080/?designs) to show a **Design preview** bar at the top. Use it
+to flip between completely different looks for the whole site. Normal visitors
+never see the bar and always get the original design.
+
+- `?design=monolith` opens one design directly. **Copy link** in the bar gives
+  that link, ready to send to the band.
+- The **×** hides the bar again on that device.
+- Each design is one file in `css/designs/` that restyles the whole page. To add one,
+  create `css/designs/<id>.css` and add a line to the list at the top of `js/designs.js`.
 
 ## Previewing the site
 

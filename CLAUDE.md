@@ -17,6 +17,15 @@ Copenhagen, Denmark. Static HTML/CSS/JS site, hosted from the GitHub repo
   go there, not hard-coded into section files.
 - Scripts are classic `<script>` tags (not ES modules) so the site works from `file://`.
   Escape all content with `esc()` from `js/core.js`.
+- **Design preview:** `js/designs.js` (loaded at the end of `<head>`) adds a bar
+  for comparing alternative looks. It is shown only when the address has `?designs`
+  or `?design=<id>` (remembered per device in localStorage until the bar's × is
+  clicked); normal visitors always get the original design. Each alternative is
+  one CSS file in `css/designs/<id>.css` that overrides the base tokens and section
+  styles, and is listed in `DESIGNS` at the top of `js/designs.js`. Designs must
+  work with the existing markup (CSS only), on desktop and phone. Current ones:
+  nocturne, zine, swiss, greyskies, monolith. When the band picks one, fold it
+  into `css/base.css` + the section CSS rather than keeping it as an override.
 - Empty lists hide their UI: no releases → no grid, no shows → "no shows" text,
   no members → member list hidden, empty `hero.eyebrow` → hidden.
 

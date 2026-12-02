@@ -1,0 +1,128 @@
+/* ==========================================================
+   Design: GREY SKIES
+   Misty and soft, taken from the debut album's artwork: fog
+   greys and slate blue, the cover blurred into the sky behind
+   the logo, frosted-glass panels, rounded shapes, light serif.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap");
+
+:root {
+  --paper: #dfe2e5;
+  --paper-alt: transparent;
+  --card: rgba(255, 255, 255, .5);
+  --ink: #1e2329;
+  --ink-soft: #3c434b;
+  --muted: #68717b;
+  --line: rgba(30, 35, 41, .16);
+  --accent: #4f6476;          /* slate blue */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  font-size: 17px;
+  font-weight: 300;
+  background: linear-gradient(180deg, #c3c9cf 0%, #dfe2e5 18%, #e9eaeb 50%, #d5d9dd 80%, #b9c0c7 100%);
+}
+body::after { opacity: .05; }
+
+h1, h2, h3 { font-weight: 400; }
+h2 { font-size: clamp(2.6rem, 6vw, 4rem); font-weight: 300; font-style: italic; letter-spacing: .01em; text-transform: none; }
+
+.eyebrow { font-family: var(--font-body); font-weight: 500; font-size: .7rem; letter-spacing: .35em; color: var(--accent); }
+.ornament { color: var(--accent); max-width: 140px; }
+.ornament::before,
+.ornament::after { height: 1px; border-top-width: 1px; border-bottom: 0; }
+.ornament svg { width: 30px; }
+
+.btn { border-radius: 999px; border: 1px solid var(--ink); font-family: var(--font-body); font-weight: 500; letter-spacing: .18em; }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-ghost { background: rgba(255, 255, 255, .35); border-color: rgba(30, 35, 41, .35); }
+
+/* Every section is a frosted-glass panel floating in the mist */
+.section + .section { border-top: 0; }
+.section { padding: clamp(14px, 2.5vw, 28px) 0; }
+.section > .container {
+  width: calc(100% - 2 * var(--gutter));
+  padding: clamp(40px, 6vw, 76px) clamp(22px, 5vw, 64px);
+  background: rgba(255, 255, 255, .32);
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px -34px rgba(30, 40, 55, .45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+#about { padding-top: clamp(14px, 2.5vw, 28px); }
+.site-footer { margin-top: clamp(14px, 2.5vw, 28px); }
+
+/* Header */
+.site-header.scrolled {
+  background: rgba(223, 226, 229, .65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, .7);
+  box-shadow: none;
+}
+.logo { font-family: var(--font-body); font-weight: 500; font-size: .85rem; letter-spacing: .4em; }
+.site-nav a { font-family: var(--font-body); font-weight: 400; letter-spacing: .3em; }
+.site-nav a:hover { border-bottom-color: var(--accent); }
+@media (max-width: 720px) {
+  .site-nav { background: rgba(223, 226, 229, .96); border-bottom: 1px solid var(--line); }
+}
+
+/* Hero: the album cover dissolved into fog behind the logo */
+.hero { background: transparent; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -80px;
+  z-index: -2;
+  background: url("../../Images/Album Cover - Till the gray skies are gone.jpg") center 30% / cover no-repeat;
+  filter: blur(42px) grayscale(.45) brightness(1.18);
+  opacity: .6;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+}
+.hero-frame { display: none; }
+.hero-logo img { mix-blend-mode: multiply; }
+.hero-sub { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 400; color: var(--ink-soft); }
+.scroll-cue { border-color: var(--ink-soft); }
+.scroll-cue span { background: var(--ink-soft); }
+
+/* Music */
+.cover { border: 0; border-radius: 14px; }
+.feature-release > .cover { box-shadow: 0 30px 60px -25px rgba(20, 30, 40, .55); }
+.feature-body h3 { font-weight: 400; font-style: italic; font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.tracklist { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tracklist li::before { font-family: var(--font-body); font-weight: 500; color: var(--accent); }
+.feature-body .credits { font-family: var(--font-display); font-size: 1.1rem; }
+.chip { border-radius: 999px; border: 1px solid rgba(30, 35, 41, .3); background: rgba(255, 255, 255, .4); font-family: var(--font-body); font-weight: 500; }
+.chip:hover { background: var(--ink); color: #fff; }
+.release-grid { border-top: 1px solid var(--line); box-shadow: none; }
+.release h3 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.5rem; letter-spacing: 0; text-transform: none; }
+.release p { font-style: normal; }
+
+/* Tour */
+.shows { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.shows-empty { font-family: var(--font-display); font-size: 1.4rem; }
+
+/* About */
+.about-text .lead { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+.about-text .lead::first-letter { font-family: var(--font-display); font-weight: 400; font-style: italic; color: var(--accent); }
+.members { border: 0; border-radius: 16px; background: rgba(255, 255, 255, .45); padding: 6px 18px; }
+.members li + li { border-top-color: var(--line); }
+.member-name { font-family: var(--font-body); font-weight: 500; font-size: .82rem; letter-spacing: .2em; }
+.member-icon { color: var(--accent); }
+
+/* Contact */
+.signup input { border-radius: 999px; border: 1px solid rgba(30, 35, 41, .3); background: rgba(255, 255, 255, .55); padding-inline: 1.3em; }
+.contact-list { border: 0; outline: 0; border-radius: 16px; background: rgba(255, 255, 255, .45); }
+.contact-list h3 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 1.8rem; letter-spacing: 0; text-transform: none; }
+.contact-list dt { font-family: var(--font-body); font-weight: 500; color: var(--accent); }
+
+/* Footer: no black band, just the logo in the mist */
+.site-footer { background: transparent; color: var(--ink); border-top: 0; }
+.footer-logo { filter: invert(1); opacity: .85; height: 120px; }
+.socials a { color: var(--ink-soft); font-family: var(--font-body); font-weight: 500; }
+.socials a:hover { color: var(--ink); }
+.copyright { color: var(--muted); font-style: normal; }
