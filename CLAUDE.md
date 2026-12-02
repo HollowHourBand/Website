@@ -23,10 +23,12 @@ Copenhagen, Denmark. Static HTML/CSS/JS site, hosted from the GitHub repo
 ## Publishing
 
 - The repo is **public** (free GitHub plan) and the site is hosted on **GitHub Pages**
-  at https://hollowhourband.github.io/Website/.
+  at **https://hollowhour.band/** (domain at Porkbun; DNS: GitHub A/AAAA records on the
+  root, `www` CNAME to `hollowhourband.github.io`, plus the `_github-pages-challenge-HollowHourBand`
+  TXT record that verifies the domain. Keep that TXT record).
 - `.github/workflows/pages.yml` publishes on every push to `main`. It copies **only the
   website files** (`index.html`, `assets/`, `css/`, `js/`, `sections/`, `content/`, and
-  `Images/` except `LOGO.png`, `logo-full-white-bg.png` and previews) to the site.
+  `Images/` except `LOGO.png` and previews) to the site.
   Repo-only files (this file, README, tools, hooks) are still readable on github.com.
 - **New top-level folders or files the site needs must be added to that workflow's copy
   step**, or they'll be missing online. New images in `Images/` are picked up automatically.

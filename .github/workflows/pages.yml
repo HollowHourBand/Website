@@ -37,11 +37,10 @@ jobs:
           cp index.html _site/
           cp -r assets css js sections content _site/
           # Images used by the site (everything except the original artwork
-          # and logo build leftovers)
+          # and logo previews). logo-full-white-bg.png is the link-preview image.
           mkdir _site/Images
           find Images -maxdepth 1 -type f \
             ! -name 'LOGO.png' \
-            ! -name 'logo-full-white-bg.png' \
             ! -name 'preview*.png' \
             -exec cp {} _site/Images/ \;
           echo "Published files:"
