@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <!-- Placeholder album cover: "Coming soon", in the site's ink-and-paper style.
+       Replace it with the real cover when it can be shown. -->
+  <rect width="600" height="600" fill="#15120f"/>
+
+  <!-- thin inner frame -->
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#f3eee4" stroke-opacity=".45" stroke-width="1.5"/>
+
+  <!-- split-H monogram, like the band logo -->
+  <g fill="#f3eee4" transform="translate(240 112) scale(3)">
+    <rect x="8" y="7" width="7" height="26"/>
+    <rect x="25" y="7" width="7" height="26"/>
+    <rect x="5" y="7" width="13" height="2.5"/>
+    <rect x="22" y="7" width="13" height="2.5"/>
+    <rect x="5" y="30.5" width="13" height="2.5"/>
+    <rect x="22" y="30.5" width="13" height="2.5"/>
+    <rect x="5" y="16" width="30" height="2"/>
+    <rect x="5" y="22" width="30" height="2"/>
+  </g>
+
+  <!-- thick + thin double rule -->
+  <rect x="150" y="300" width="300" height="5" fill="#f3eee4"/>
+  <rect x="150" y="311" width="300" height="1.5" fill="#f3eee4"/>
+
+  <text x="300" y="385" text-anchor="middle" fill="#f3eee4"
+        font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
+        font-size="46" font-weight="700" letter-spacing="9">COMING SOON</text>
+
+  <!-- diamond ornament -->
+  <path d="M300 418 l8 8 -8 8 -8 -8 z" fill="#7b2430" stroke="#f3eee4" stroke-opacity=".6" stroke-width="1"/>
+  <rect x="236" y="425" width="44" height="1.5" fill="#f3eee4" fill-opacity=".6"/>
+  <rect x="320" y="425" width="44" height="1.5" fill="#f3eee4" fill-opacity=".6"/>
+
+  <text x="300" y="480" text-anchor="middle" fill="#f3eee4" fill-opacity=".75"
+        font-family="'EB Garamond', Georgia, 'Times New Roman', serif"
+        font-size="26" font-style="italic" letter-spacing="2">2027</text>
+</svg>

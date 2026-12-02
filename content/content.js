@@ -73,10 +73,14 @@ window.SITE_CONTENT = {
       ],
     },
 
-    // Older releases, shown in a grid below the featured one.
-    // Empty for now — add one like this when you have it:
+    // Other releases, shown in a grid below the featured one.
+    // Add one like this:
     // { title: "Song Name", info: "Single · 2027", cover: "Images/song-cover.jpg", url: "https://..." },
+    // url is optional: leave it out (or "") and the cover is not clickable.
     releases: [
+      // Upcoming album. Cover and song names are secret for now, so it uses the
+      // "Coming soon" placeholder. Swap in the real cover when it can be shown.
+      { title: "Carrion Dawn", info: "New album · Coming 2027", cover: "Images/cover-coming-soon.svg" },
     ],
   },
 
