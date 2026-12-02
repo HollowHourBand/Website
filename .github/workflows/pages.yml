@@ -1,0 +1,57 @@
+# Publishes the website to GitHub Pages on every push to main.
+# Only the files the site needs are published. Project notes and tools
+# (CLAUDE.md, README.md, tools/, .githooks/, .claude/) and the original
+# artwork stay in the repository but are NOT put on the website.
+#
+# One-time setup on GitHub: Settings -> Pages -> Source: "GitHub Actions".
+
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # allows a manual re-publish from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect website files
+        run: |
+          mkdir _site
+          # Pages and code
+          cp index.html _site/
+          cp -r assets css js sections content _site/
+          # Images used by the site (everything except the original artwork
+          # and logo build leftovers)
+          mkdir _site/Images
+          find Images -maxdepth 1 -type f \
+            ! -name 'LOGO.png' \
+            ! -name 'logo-full-white-bg.png' \
+            ! -name 'preview*.png' \
+            -exec cp {} _site/Images/ \;
+          echo "Published files:"
+          find _site -type f | sort
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -59,3 +59,10 @@ then open http://localhost:8080/ (Ctrl+C to stop).
   `Images/LOGO.png` by writing "HOLLOW HOUR" into the gap of the H. Run it without
   options for a preview (`Images/preview.png`), add `-Final` to overwrite the logo
   files. Options at the top of the script change the font, text and size.
+
+## Publishing
+
+The site is published to GitHub Pages (https://hollowhourband.github.io/Website/)
+automatically on every push to `main`, by `.github/workflows/pages.yml`. Only the
+website files are published; see that file for the list. Check progress or
+re-publish from the repository's **Actions** tab.

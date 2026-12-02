@@ -20,6 +20,19 @@ Copenhagen, Denmark. Static HTML/CSS/JS site, hosted from the GitHub repo
 - Empty lists hide their UI: no releases → no grid, no shows → "no shows" text,
   no members → member list hidden, empty `hero.eyebrow` → hidden.
 
+## Publishing
+
+- The repo is **public** (free GitHub plan) and the site is hosted on **GitHub Pages**
+  at https://hollowhourband.github.io/Website/.
+- `.github/workflows/pages.yml` publishes on every push to `main`. It copies **only the
+  website files** (`index.html`, `assets/`, `css/`, `js/`, `sections/`, `content/`, and
+  `Images/` except `LOGO.png`, `logo-full-white-bg.png` and previews) to the site.
+  Repo-only files (this file, README, tools, hooks) are still readable on github.com.
+- **New top-level folders or files the site needs must be added to that workflow's copy
+  step**, or they'll be missing online. New images in `Images/` are picked up automatically.
+- Everything pushed is public immediately (even if not linked from the site), so don't
+  push unannounced plans or private notes.
+
 ## Preview
 
 `.claude/launch.json` defines a `site` preview that runs `tools/serve.ps1` (a tiny
