@@ -53,6 +53,11 @@ never see the bar and always get the original design.
 
 - `?design=monolith` opens one design directly. **Copy link** in the bar gives
   that link, ready to send to the band.
+- The **Logo** menu in the bar swaps the logo for 3D versions: "3D in the design's
+  colour" (matches each design), fixed 3D colours, or stone materials (granite,
+  marble, sandstone, tablets...). Links can include it, e.g. `?design=occult&logo=3d`.
+  The 3D logos are made by `tools/build-stone-logo.ps1`; `tools/logo-lab.html`
+  (open via the local preview server) shows all designs with one logo side by side.
 - The **×** hides the bar again on that device.
 - Each design is one file in `css/designs/` that restyles the whole page. To add one,
   create `css/designs/<id>.css` and add a line to the list at the top of `js/designs.js`.

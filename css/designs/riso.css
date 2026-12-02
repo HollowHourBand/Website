@@ -1,0 +1,139 @@
+/* ==========================================================
+   Design: RISO PRINT
+   A two-colour risograph gig poster: riso blue and fluorescent
+   pink on off-white paper, slightly mis-registered prints (pink
+   copies peeking out from under blue), pink duotone covers,
+   halftone dots and a heavy grain.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:ital,wght@0,400;0,500;0,700;1,400&display=swap");
+
+:root {
+  --paper: #f6f0e6;
+  --paper-alt: #f6f0e6;
+  --card: #fffaf1;
+  --ink: #0b66b5;             /* riso blue */
+  --ink-soft: #1f5d9e;
+  --muted: #5a7fa8;
+  --line: #0b66b5;
+  --accent: #ff48b0;          /* fluorescent pink */
+  --font-display: "Rubik Mono One", "Arial Black", sans-serif;
+  --font-body: "Rubik", "Helvetica Neue", Arial, sans-serif;
+}
+
+body { font-size: 17px; }
+body::after { opacity: .22; }
+::selection { background: var(--accent); color: var(--paper); }
+
+h1, h2, h3 { font-weight: 400; }
+h2 { font-size: clamp(1.9rem, 6vw, 3.8rem); letter-spacing: -.01em; line-height: 1.05; text-shadow: 4px 3px 0 var(--accent); overflow-wrap: anywhere; }
+h3 { font-family: var(--font-body); font-weight: 700; }
+.eyebrow { font-family: var(--font-body); font-weight: 700; letter-spacing: .2em; color: var(--accent); }
+.ornament { color: var(--accent); }
+.ornament svg { color: var(--ink); }
+
+.btn { border-radius: 14px; border: 0; font: 700 .85rem/1 var(--font-body); letter-spacing: .14em; box-shadow: 4px 4px 0 var(--accent); transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: var(--ink); }
+.btn-ghost { background: var(--card); color: var(--ink); box-shadow: 4px 4px 0 var(--ink), inset 0 0 0 2px var(--ink); }
+.btn-ghost:hover { background: var(--card); color: var(--ink); box-shadow: 1px 1px 0 var(--ink), inset 0 0 0 2px var(--ink); }
+
+.section + .section { border-top: 0; }
+.section-alt { background-image: radial-gradient(rgba(255, 72, 176, .22) 1.2px, transparent 1.6px); background-size: 9px 9px; }
+
+/* Header */
+.site-header.scrolled { background: rgba(246, 240, 230, .95); border-bottom: 3px solid var(--ink); box-shadow: 0 3px 0 var(--accent); }
+.logo { font-family: var(--font-display); font-weight: 400; font-size: .9rem; letter-spacing: .04em; }
+.site-nav a { font-family: var(--font-body); font-weight: 700; color: var(--ink); }
+.site-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Hero: blue logo printed over a pink copy, yellow sun, pink halftone */
+.hero { background: var(--paper); }
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(62vmin, 560px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 46%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #ffe14d;
+  mix-blend-mode: multiply;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: radial-gradient(var(--accent) 1.6px, transparent 2px) 0 0 / 10px 10px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent);
+  mask-image: linear-gradient(to top, #000, transparent);
+  opacity: .7;
+}
+.hero-frame { display: none; }
+.hero-logo { position: relative; isolation: isolate; }
+.hero-logo::before {               /* pink copy, printed slightly off */
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: 7px 5px;
+  background: var(--accent);
+  -webkit-mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+  mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+}
+.hero-logo img {
+  position: relative;
+  object-position: -99999px 0;
+  background: var(--ink);
+  mix-blend-mode: multiply;
+  -webkit-mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+  mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+}
+.hero-sub { font-style: normal; font-weight: 700; color: var(--ink); }
+.scroll-cue { border-color: var(--ink); }
+.scroll-cue span { background: var(--ink); }
+
+/* Music: pink duotone covers */
+.cover { border: 0; border-radius: 10px; background: var(--accent); }
+.cover img { filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+.feature-release > .cover { box-shadow: 10px 10px 0 var(--ink); }
+.feature-body h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.1; text-shadow: 3px 2px 0 var(--accent); }
+.tracklist { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--accent); }
+.tracklist li::before { font-family: var(--font-body); color: var(--accent); }
+.feature-body .credits { font-style: italic; }
+.chip { border: 2px solid var(--ink); border-radius: 999px; font-family: var(--font-body); font-weight: 700; color: var(--ink); }
+.chip:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.release-grid { border-top: 3px solid var(--ink); box-shadow: 0 3px 0 var(--accent) inset; }
+.release h3 { font-family: var(--font-display); font-weight: 400; font-size: 1rem; }
+.release p { font-style: normal; color: var(--accent); font-weight: 700; }
+
+/* Tour */
+.shows { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--accent); }
+.shows-empty { font-style: normal; font-weight: 500; font-size: 1.15rem; color: var(--ink); }
+
+/* About */
+.about-text .lead { font-style: normal; font-weight: 500; }
+.about-text .lead::first-letter { font-family: var(--font-display); font-weight: 400; color: var(--ink); text-shadow: 4px 3px 0 var(--accent); }
+.members { border: 3px solid var(--ink); border-radius: 18px; background: var(--card); padding: 4px 18px; box-shadow: 8px 8px 0 var(--accent); }
+.members li + li { border-top: 2px dashed rgba(11, 102, 181, .35); }
+.member-name { font-family: var(--font-body); font-weight: 700; letter-spacing: .08em; }
+.member-role { font-style: normal; font-weight: 500; color: var(--accent); }
+.member-icon { color: var(--accent); }
+
+/* Contact */
+.signup input { border: 2px solid var(--ink); border-radius: 14px; color: var(--ink); }
+.signup input::placeholder { font-style: normal; }
+.form-note { font-style: normal; }
+.contact-list { border: 3px solid var(--ink); outline: 0; border-radius: 18px; box-shadow: 8px 8px 0 var(--accent); }
+.contact-list h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; text-shadow: 2px 2px 0 var(--accent); }
+.contact-list dt { font-family: var(--font-body); color: var(--accent); }
+.contact-list a { border-color: var(--accent); }
+
+/* Footer: solid blue */
+.site-footer { background: var(--ink); border-top: 6px solid var(--accent); }
+.socials a { font-family: var(--font-body); font-weight: 700; }
+.socials a:hover { color: var(--accent); }
+.copyright { font-style: normal; }

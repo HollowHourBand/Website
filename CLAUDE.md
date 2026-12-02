@@ -22,9 +22,15 @@ Copenhagen, Denmark. Static HTML/CSS/JS site, hosted from the GitHub repo
   or `?design=<id>` (remembered per device in localStorage until the bar's × is
   clicked); normal visitors always get the original design. Each alternative is
   one CSS file in `css/designs/<id>.css` that overrides the base tokens and section
-  styles, and is listed in `DESIGNS` at the top of `js/designs.js`. Designs must
+  styles, and is listed in `DESIGNS` at the top of `js/designs.js` (with `logo3d`,
+  the 3D logo colour that matches it). The bar's **Logo** menu (`LOGOS`, `?logo=`)
+  swaps the hero logo for a 3D/stone version; `css/design-switcher.css` then
+  switches off the designs' own logo recolouring (masks/filters). Designs must
   work with the existing markup (CSS only), on desktop and phone. Current ones:
-  nocturne, zine, swiss, greyskies, monolith. When the band picks one, fold it
+  nocturne, zine, swiss, greyskies, monolith, vinyl, blueprint, terminal, occult
+  ("Sigil"), broadsheet, riso, astral. To recolour the logo in a design, use it as
+  a CSS mask on the `<img>` (`object-position: -99999px` hides the original pixels,
+  `background` sets the colour; see terminal.css). When the band picks one, fold it
   into `css/base.css` + the section CSS rather than keeping it as an override.
 - Empty lists hide their UI: no releases → no grid, no shows → "no shows" text,
   no members → member list hidden, empty `hero.eyebrow` → hidden.
@@ -65,6 +71,16 @@ headings. Footer is a black band with the cream logo.
   `logo-full-light.png` (footer) and `logo-full-white-bg.png` by writing
   "HOLLOW HOUR" (Times New Roman Bold, filled with the H's own stitch texture) into
   the gap. Run without `-Final` to get a preview first. Uses System.Drawing.
+- **3D / stone logo versions (design preview only):** `tools/build-stone-logo.ps1`
+  renders 3D chiselled versions of `logo-full-dark.png` to `Images/logo-stone-*.png`
+  (granite, marble, obsidian, sandstone, slate tablet, gilded limestone tablet) and
+  `Images/logo-3d-*.png` (the same shape in each design's logo colour: black, ivory,
+  white, brown, green, gold, blue). These ARE published (top-level `Images/`), but
+  only used when picked in the design preview's **Logo** menu; the normal site
+  still uses the flat `logo-full-dark.png`. The script uses an inline C# routine
+  (height map from distance to the letter edges + lighting + noise textures);
+  variant settings are the `$variants` table. `tools/logo-lab.html` (local only,
+  via the preview server) shows every design with a chosen logo side by side.
 
 ## Band facts (as of Dec 2026)
 

@@ -1,44 +1,82 @@
 /* ==========================================================
    Design preview: lets the band flip between different looks
-   for the site, to compare them and give feedback.
+   for the site (and different versions of the logo), to compare
+   them and give feedback.
 
-   - Hidden for normal visitors: they always see the "original" design.
+   - Hidden for normal visitors: they always see the "original" design
+     with the normal flat logo.
    - Open the site with ?designs at the end of the address
      (e.g. https://hollowhour.band/?designs) to show the menu.
      The menu then stays on, on that device, until its × is clicked.
-   - ?design=nocturne opens straight into one design (and shows the menu),
-     so you can send a link to a specific look.
+   - ?design=nocturne opens straight into one design (and shows the menu);
+     add &logo=stone-marble to pick a logo too. "Copy link" builds these.
 
    Each design is one CSS file in css/designs/ that restyles the whole
    page. To add a design: create css/designs/<id>.css and add a line
    to the DESIGNS list below. "original" has no file (it's the normal site).
+   logo3d = which colour of the 3D logo matches that design.
+
+   The 3D/stone logo files (Images/logo-3d-*.png, Images/logo-stone-*.png)
+   are made by tools/build-stone-logo.ps1.
    ========================================================== */
 
 (function designPreview() {
   const DESIGNS = [
-    { id: "original",  name: "Original",    note: "Ivory paper, ink-black serif capitals, double rules — the current site." },
-    { id: "nocturne",  name: "Nocturne",    note: "Dark and cinematic: black velvet, ivory type, antique gold, everything centred." },
-    { id: "zine",      name: "Xerox Zine",  note: "Photocopied punk zine: black and white, chunky type, tilted cut-outs, red ink." },
-    { id: "swiss",     name: "Swiss Grid",  note: "Modern poster style: clean sans-serif, strict grid, numbered sections, a red circle." },
-    { id: "greyskies", name: "Grey Skies",  note: "Misty and soft, from the album artwork: fog greys, frosted-glass panels, light serif." },
-    { id: "monolith",  name: "Monolith",    note: "Heavy and aggressive: pitch black, huge condensed capitals, blood-red slashes." },
+    { id: "original",  name: "Original",    logo3d: "black", note: "Ivory paper, ink-black serif capitals, double rules — the current site." },
+    { id: "nocturne",  name: "Nocturne",    logo3d: "ivory", note: "Dark and cinematic: black velvet, ivory type, antique gold, everything centred." },
+    { id: "zine",      name: "Xerox Zine",  logo3d: "black", note: "Photocopied punk zine: black and white, chunky type, tilted cut-outs, red ink." },
+    { id: "swiss",     name: "Swiss Grid",  logo3d: "black", note: "Modern poster style: clean sans-serif, strict grid, numbered sections, a red circle." },
+    { id: "greyskies", name: "Grey Skies",  logo3d: "black", note: "Misty and soft, from the album artwork: fog greys, frosted-glass panels, light serif." },
+    { id: "monolith",  name: "Monolith",    logo3d: "white", note: "Heavy and aggressive: pitch black, huge condensed capitals, blood-red slashes." },
+    { id: "vinyl",     name: "Vinyl '73",   logo3d: "brown", note: "1970s prog record sleeve: cream, orange and brown, a sun behind the logo, a record sliding out of the cover." },
+    { id: "blueprint", name: "Blueprint",   logo3d: "white", note: "Technical drawing: blueprint blue with a white grid, centre lines, dashed boxes and a title block." },
+    { id: "terminal",  name: "Terminal",    logo3d: "green", note: "Old green-screen computer: glowing green pixel text, scanlines, a blinking cursor." },
+    { id: "occult",    name: "Sigil",       logo3d: "gold",  note: "Occult grimoire: burgundy-black, blackletter headings, a gilded logo inside a turning sigil." },
+    { id: "broadsheet",name: "Broadsheet",  logo3d: "black", note: "Old newspaper front page: logo as masthead, bold headlines, text in ruled columns, a red stamp." },
+    { id: "riso",      name: "Riso Print",  logo3d: "blue",  note: "Two-colour gig poster: riso blue and fluorescent pink, mis-registered prints, pink duotone covers." },
+    { id: "astral",    name: "Astral",      logo3d: "white", note: "Cosmic prog: navy starfield, planet orbits around a glowing logo, thin spaced-out capitals." },
+  ];
+
+  // Logo versions. "flat" = the normal logo, as each design styles it.
+  // "3d" = the 3D chiselled logo in the colour that matches the current design.
+  const LOGOS = [
+    { id: "flat",            name: "Flat (normal logo)",      group: "" },
+    { id: "3d",              name: "3D in the design's colour", group: "" },
+    { id: "3d-black",        name: "3D black",                group: "3D colours" },
+    { id: "3d-ivory",        name: "3D ivory",                group: "3D colours" },
+    { id: "3d-white",        name: "3D white",                group: "3D colours" },
+    { id: "3d-brown",        name: "3D brown",                group: "3D colours" },
+    { id: "3d-green",        name: "3D green",                group: "3D colours" },
+    { id: "3d-gold",         name: "3D gold",                 group: "3D colours" },
+    { id: "3d-blue",         name: "3D blue",                 group: "3D colours" },
+    { id: "stone-granite",   name: "Granite",                 group: "Stone" },
+    { id: "stone-marble",    name: "White marble",            group: "Stone" },
+    { id: "stone-obsidian",  name: "Black polished stone",    group: "Stone" },
+    { id: "stone-sandstone", name: "Weathered sandstone",     group: "Stone" },
+    { id: "stone-slate",     name: "Carved slate tablet",     group: "Stone" },
+    { id: "stone-gilded",    name: "Gilded limestone tablet", group: "Stone" },
   ];
 
   const KEY_ON = "hh-design-preview";
   const KEY_DESIGN = "hh-design";
+  const KEY_LOGO = "hh-logo";
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
 
   const params = new URLSearchParams(location.search);
-  if (params.has("designs") || params.has("design")) store.set(KEY_ON, "on");
+  if (params.has("designs") || params.has("design") || params.has("logo")) store.set(KEY_ON, "on");
   if (store.get(KEY_ON) !== "on") return;           // normal visitors: nothing changes
 
-  const known = id => DESIGNS.some(d => d.id === id);
+  const knownDesign = id => DESIGNS.some(d => d.id === id);
+  const knownLogo = id => LOGOS.some(l => l.id === id);
   let current = params.get("design");
-  if (!known(current)) current = store.get(KEY_DESIGN);
-  if (!known(current)) current = "original";
+  if (!knownDesign(current)) current = store.get(KEY_DESIGN);
+  if (!knownDesign(current)) current = "original";
+  let logo = params.get("logo");
+  if (!knownLogo(logo)) logo = store.get(KEY_LOGO);
+  if (!knownLogo(logo)) logo = "flat";
 
   const root = document.documentElement;
   root.classList.add("design-bar-on");
@@ -48,6 +86,15 @@
   barCss.rel = "stylesheet";
   barCss.href = "css/design-switcher.css";
   document.head.appendChild(barCss);
+
+  // Keep the address bar in step, so it can be copied and shared
+  function shareUrl() {
+    const url = new URL(location.href);
+    url.searchParams.delete("designs");
+    url.searchParams.set("design", current);
+    if (logo === "flat") url.searchParams.delete("logo"); else url.searchParams.set("logo", logo);
+    return url;
+  }
 
   // Swap the design stylesheet (new one first, old one removed once loaded, to avoid a flash)
   let designLink = null;
@@ -69,17 +116,48 @@
       designLink = link;
     }
 
-    // Keep the address bar in step, so it can be copied and shared
-    const url = new URL(location.href);
-    url.searchParams.delete("designs");
-    url.searchParams.set("design", id);
-    history.replaceState(null, "", url);
+    history.replaceState(null, "", shareUrl());
+    applyLogo();
+    updateBar();
+  }
 
+  // Swap the logo image in the opening screen
+  function logoFile() {
+    if (logo === "flat") return null;
+    if (logo === "3d") return `Images/logo-3d-${DESIGNS.find(d => d.id === current).logo3d}.png`;
+    return `Images/logo-${logo}.png`;
+  }
+  function applyLogo() {
+    root.dataset.logo = logo;
+    root.classList.toggle("logo-swapped", logo !== "flat");
+    const img = document.querySelector(".hero-logo img");
+    if (!img) return;                                // page not built yet; called again later
+    if (!img.dataset.flatSrc) img.dataset.flatSrc = img.getAttribute("src");
+    img.src = logoFile() || img.dataset.flatSrc;
+  }
+  function setLogo(id) {
+    logo = id;
+    store.set(KEY_LOGO, id);
+    history.replaceState(null, "", shareUrl());
+    applyLogo();
     updateBar();
   }
 
   // ---------- The menu bar ----------
   let bar;
+  function logoOptions() {
+    let html = "", group = null;
+    for (const l of LOGOS) {
+      if (l.group !== group) {
+        if (group) html += "</optgroup>";
+        if (l.group) html += `<optgroup label="${l.group}">`;
+        group = l.group;
+      }
+      html += `<option value="${l.id}">${l.name}</option>`;
+    }
+    return html + (group ? "</optgroup>" : "");
+  }
+
   function buildBar() {
     bar = document.createElement("div");
     bar.className = "design-bar";
@@ -95,6 +173,10 @@
         </select>
       </label>
       <button type="button" class="db-btn db-next" aria-label="Next design">&rsaquo;</button>
+      <label class="db-logo-wrap">
+        <span class="db-logo-label">Logo</span>
+        <select class="db-logo">${logoOptions()}</select>
+      </label>
       <span class="db-note"></span>
       <button type="button" class="db-btn db-copy">Copy link</button>
       <button type="button" class="db-btn db-close" aria-label="Hide the design menu" title="Hide the design menu">&times;</button>`;
@@ -107,10 +189,12 @@
     bar.querySelector(".db-prev").addEventListener("click", () => step(-1));
     bar.querySelector(".db-next").addEventListener("click", () => step(1));
     bar.querySelector(".db-select").addEventListener("change", e => apply(e.target.value));
+    bar.querySelector(".db-logo").addEventListener("change", e => setLogo(e.target.value));
 
     bar.querySelector(".db-copy").addEventListener("click", async e => {
       const btn = e.currentTarget;
-      const link = `${location.origin}${location.pathname}?design=${current}`;
+      const url = shareUrl();
+      const link = `${location.origin}${location.pathname}${url.search}`;
       try {
         await navigator.clipboard.writeText(link);
         btn.textContent = "Link copied";
@@ -123,9 +207,11 @@
     bar.querySelector(".db-close").addEventListener("click", () => {
       store.set(KEY_ON, null);
       store.set(KEY_DESIGN, null);
+      store.set(KEY_LOGO, null);
       location.href = location.pathname;            // back to the normal site
     });
 
+    applyLogo();                                     // the page is built by now
     updateBar();
   }
 
@@ -133,8 +219,12 @@
     if (!bar) return;
     const d = DESIGNS.find(x => x.id === current);
     bar.querySelector(".db-select").value = current;
+    bar.querySelector(".db-logo").value = logo;
     bar.querySelector(".db-note").textContent = d.note;
   }
+
+  // Lets tools/logo-lab.html drive the preview inside its frames
+  window.hhDesignPreview = { setDesign: apply, setLogo, designs: DESIGNS, logos: LOGOS };
 
   apply(current);
   if (document.readyState === "loading") {

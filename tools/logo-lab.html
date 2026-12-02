@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo lab</title>
+<!--
+  Local-only comparison page (tools/ is not published to the website).
+  Shows the opening screen of every design with the chosen logo, side by side.
+  Open it through the preview server:
+    http://localhost:8080/tools/logo-lab.html
+  It uses the design preview's own logo switching (js/designs.js), so the list
+  of logos and designs always matches the preview bar on the site.
+-->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #141416; color: #eee; font: 15px/1.4 system-ui, "Segoe UI", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: #1c1c1f; border-bottom: 1px solid #2c2c31; padding: 14px 20px; }
+  h1 { font-size: 16px; margin: 0 0 10px; font-weight: 700; }
+  h1 span { color: #999; font-weight: 400; }
+  .logos { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  .logos .group { color: #999; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-left: 8px; }
+  .logos button {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid #3a3a40;
+    background: #26262a; color: inherit; font: inherit; cursor: pointer;
+  }
+  .logos button[aria-pressed="true"] { border-color: #ffb648; background: #3a2f1c; }
+  .note { color: #999; font-size: 13px; margin: 10px 0 0; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 18px; padding: 20px; }
+  figure { margin: 0; }
+  .frame { position: relative; aspect-ratio: 1280 / 800; overflow: hidden; border-radius: 8px; border: 1px solid #2c2c31; background: #000; cursor: zoom-in; }
+  .frame iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  figcaption { padding: 8px 2px 0; font-weight: 600; }
+  figcaption small { color: #999; font-weight: 400; }
+  .big { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.85); display: none; place-items: center; cursor: zoom-out; }
+  .big.open { display: grid; }
+  .big .frame { width: min(94vw, 1280px); cursor: zoom-out; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo lab <span>— every design with the chosen logo</span></h1>
+  <div class="logos" id="logos">Loading…</div>
+  <p class="note">Click a design to see it bigger. The same choices are in the "Logo" menu of the design preview bar on the site (?designs).</p>
+</header>
+<main id="grid"></main>
+<div class="big" id="big"><div class="frame"><iframe title="Enlarged design"></iframe></div></div>
+
+<script>
+  let logo = "3d";
+  try { logo = localStorage.getItem("logo-lab") || logo; } catch (e) {}
+
+  const HIDE_BAR = "html{scrollbar-width:none} .design-bar{display:none!important} html.design-bar-on body{padding-top:0!important} html.design-bar-on .site-header{top:0!important}";
+
+  function prepare(frame) {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc.getElementById("lab-style")) {
+        const s = doc.createElement("style"); s.id = "lab-style"; s.textContent = HIDE_BAR; doc.head.appendChild(s);
+      }
+      frame.contentWindow.hhDesignPreview.setLogo(logo);
+    } catch (e) { /* frame not ready */ }
+  }
+
+  function scaleFrames() {
+    document.querySelectorAll(".frame").forEach(f => {
+      f.querySelector("iframe").style.transform = `scale(${f.clientWidth / 1280})`;
+    });
+  }
+
+  function buildButtons(logos) {
+    const el = document.getElementById("logos");
+    let html = "", group = null;
+    for (const l of logos) {
+      if (l.group !== group) { group = l.group; if (group) html += `<span class="group">${group}</span>`; }
+      html += `<button type="button" data-id="${l.id}" aria-pressed="${l.id === logo}">${l.name}</button>`;
+    }
+    el.innerHTML = html;
+    el.onclick = e => {
+      const b = e.target.closest("button"); if (!b) return;
+      logo = b.dataset.id;
+      try { localStorage.setItem("logo-lab", logo); } catch (err) {}
+      el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      document.querySelectorAll("iframe").forEach(prepare);
+    };
+  }
+
+  function buildGrid(designs) {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = designs.map((d, i) => `
+      <figure>
+        <div class="frame" data-design="${d.id}"><iframe title="${d.name}" src="../?design=${d.id}&logo=${logo}"></iframe></div>
+        <figcaption>${i + 1}. ${d.name} <small>(${d.id})</small></figcaption>
+      </figure>`).join("");
+    grid.querySelectorAll("iframe").forEach(f => f.addEventListener("load", () => prepare(f)));
+    grid.addEventListener("click", e => {
+      const f = e.target.closest(".frame"); if (!f) return;
+      bigFrame.src = `../?design=${f.dataset.design}&logo=${logo}`;
+      big.classList.add("open");
+      requestAnimationFrame(scaleFrames);
+    });
+    scaleFrames();
+  }
+
+  const big = document.getElementById("big"), bigFrame = big.querySelector("iframe");
+  bigFrame.addEventListener("load", () => { prepare(bigFrame); scaleFrames(); });
+  big.addEventListener("click", () => { big.classList.remove("open"); bigFrame.src = "about:blank"; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") big.click(); });
+  window.addEventListener("resize", scaleFrames);
+
+  // Read the lists of designs and logos from the site itself
+  const probe = document.createElement("iframe");
+  probe.style.display = "none";
+  probe.src = "../?designs";
+  probe.onload = () => {
+    const api = probe.contentWindow.hhDesignPreview;
+    buildButtons(api.logos);
+    buildGrid(api.designs);
+    probe.remove();
+  };
+  document.body.appendChild(probe);
+</script>
+</body>
+</html>

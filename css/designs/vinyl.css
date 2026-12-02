@@ -1,0 +1,145 @@
+/* ==========================================================
+   Design: VINYL '73
+   1970s prog-rock record sleeve: cream, burnt orange, mustard
+   and brown, a rainbow arc behind a brown logo, soft fat serif,
+   rounded shapes, and a vinyl record sliding out of the cover.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Work+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --paper: #f4e6cc;
+  --paper-alt: #ecd6ad;
+  --card: #fbf1de;
+  --ink: #3b2314;
+  --ink-soft: #5c3a24;
+  --muted: #8a6a50;
+  --line: #d6b98c;
+  --accent: #d9541e;          /* burnt orange */
+  --mustard: #e3a531;
+  --brown: #6b3a1e;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+body { font-size: 17px; }
+body::after { opacity: .1; }
+
+h1, h2, h3 { font-weight: 900; }
+h2 { font-size: clamp(2.6rem, 6.5vw, 4.4rem); text-transform: none; letter-spacing: -.01em; font-style: italic; }
+.eyebrow { font-family: var(--font-body); font-weight: 600; letter-spacing: .25em; color: var(--brown); }
+
+/* Ornament: three stacked stripes */
+.ornament {
+  height: 15px;
+  max-width: 110px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(var(--mustard) 0 33.3%, var(--accent) 33.3% 66.6%, var(--brown) 66.6%);
+}
+.ornament::before,
+.ornament::after,
+.ornament svg { display: none; }
+
+.btn { border-radius: 999px; border-width: 2px; font-family: var(--font-body); font-weight: 600; letter-spacing: .14em; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff8ec; }
+.btn-primary:hover { background: var(--brown); border-color: var(--brown); }
+.btn-ghost { border-color: var(--ink); }
+
+.section + .section { border-top: 0; }
+
+/* Header */
+.site-header.scrolled { background: rgba(244, 230, 204, .94); border-bottom: 0; box-shadow: 0 4px 0 var(--mustard), 0 8px 0 var(--accent), 0 12px 0 var(--brown); }
+.logo { font-style: italic; font-weight: 900; letter-spacing: .02em; text-transform: none; font-size: 1.3rem; }
+.site-nav a { font-family: var(--font-body); font-weight: 600; color: var(--ink); }
+.site-nav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+/* Hero: a mustard sun behind a brown logo, 70s stripes along the bottom */
+.hero {
+  padding-bottom: 120px;
+  background:
+    linear-gradient(to top, var(--brown) 0 20px, var(--accent) 20px 40px, var(--mustard) 40px 60px, transparent 60px),
+    var(--paper);
+}
+.hero-frame { display: none; }
+.hero-logo { position: relative; isolation: isolate; }
+.hero-logo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  height: min(104%, 92vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--mustard) 0 62%, var(--paper) 62% 66%, var(--accent) 66% 72%, var(--paper) 72% 76%, var(--brown) 76% 82%, transparent 82%);
+}
+.hero-logo img {               /* logo recoloured brown */
+  object-position: -99999px 0;
+  background: var(--ink);
+  -webkit-mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+  mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+}
+.hero-sub { font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+.scroll-cue { display: none; }
+
+/* Music: a record sliding out of the sleeve */
+.cover { border: 0; border-radius: 6px; }
+.feature-release { column-gap: clamp(70px, 9vw, 130px); }
+.feature-release > .cover {
+  overflow: visible;
+  isolation: isolate;
+  box-shadow: 0 18px 40px -18px rgba(59, 35, 20, .6);
+}
+.feature-release > .cover img { border-radius: 6px; }
+.feature-release > .cover::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 3%;
+  height: 94%;
+  aspect-ratio: 1;
+  right: -16%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--paper) 0 2.2%, var(--mustard) 2.4% 13%, var(--accent) 13% 17%, transparent 17.4%),
+    repeating-radial-gradient(circle, #171310 0 2px, #2a2420 2px 3px);
+}
+@media (max-width: 820px) { .feature-release > .cover { width: 80%; } }
+.feature-body h3 { font-style: italic; font-size: clamp(2.2rem, 4.8vw, 3.2rem); }
+.tracklist { border-top: 4px solid var(--accent); border-bottom: 4px solid var(--mustard); }
+.tracklist li::before { font-family: var(--font-body); color: var(--accent); }
+.chip { border-radius: 999px; border: 2px solid var(--ink); font-family: var(--font-body); font-weight: 600; }
+.chip:hover { background: var(--accent); border-color: var(--accent); color: #fff8ec; }
+.release-grid { border-top: 4px solid var(--mustard); box-shadow: 0 4px 0 var(--accent) inset; }
+.release .cover { border-radius: 14px; }
+.release h3 { font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.4rem; }
+.release p { font-style: normal; font-family: var(--font-body); }
+
+/* Tour */
+.shows-empty { font-family: var(--font-display); font-style: italic; font-size: 1.3rem; }
+
+/* About */
+.about-text .lead { font-family: var(--font-display); font-style: italic; }
+.about-text .lead::first-letter { color: var(--accent); font-style: italic; font-weight: 900; }
+.members { border: 0; border-radius: 22px; background: var(--card); padding: 8px 22px; box-shadow: 8px 8px 0 var(--mustard); }
+.members li + li { border-top: 2px dotted var(--line); }
+.member-name { font-family: var(--font-display); font-weight: 900; letter-spacing: .04em; }
+.member-role { font-family: var(--font-display); }
+.member-icon { color: var(--accent); }
+
+/* Contact */
+.signup input { border-radius: 999px; border: 2px solid var(--ink); padding-inline: 1.3em; }
+.contact-list { border: 0; outline: 0; border-radius: 22px; box-shadow: 8px 8px 0 var(--accent); }
+.contact-list h3 { font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1.8rem; }
+.contact-list dt { font-family: var(--font-body); color: var(--accent); }
+
+/* Footer: brown with stripes along the top */
+.site-footer {
+  background: var(--ink);
+  border-top: 0;
+  padding-top: clamp(76px, 9vw, 100px);
+  box-shadow: inset 0 8px 0 var(--mustard), inset 0 16px 0 var(--accent), inset 0 24px 0 var(--paper);
+}
+.socials a { font-family: var(--font-body); }
+.socials a:hover { color: var(--mustard); }

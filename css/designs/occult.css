@@ -1,0 +1,128 @@
+/* ==========================================================
+   Design: SIGIL
+   Occult grimoire: near-black with a burgundy tint, bone-white
+   old-book type, blackletter headings, a gilded logo inside a
+   slowly turning sigil of circles and a diamond.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap");
+
+:root {
+  --paper: #120a0b;
+  --paper-alt: #190d0f;
+  --card: #1f1113;
+  --ink: #eadcc3;             /* bone */
+  --ink-soft: #cbb99a;
+  --muted: #937d63;
+  --line: #3d2326;
+  --accent: #b8913f;          /* old gold */
+  --blood: #7a1420;
+  --font-display: "UnifrakturMaguntia", "Old English Text MT", serif;
+  --font-body: "IM Fell English", Georgia, serif;
+  --font-caps: "IM Fell English SC", Georgia, serif;
+}
+
+body { font-size: 20px; }
+body::after { mix-blend-mode: screen; opacity: .05; filter: invert(1); }
+::selection { background: var(--blood); color: var(--ink); }
+
+h1, h2, h3 { font-weight: 400; }
+h2 { font-size: clamp(2.8rem, 7vw, 4.6rem); text-transform: none; letter-spacing: .01em; color: var(--accent); }
+h3 { font-family: var(--font-caps); }
+.eyebrow { font-family: var(--font-caps); font-weight: 400; font-size: 1rem; letter-spacing: .3em; text-transform: lowercase; color: var(--ink-soft); }
+.ornament { color: var(--accent); }
+.ornament::before,
+.ornament::after { height: 1px; border-top-width: 1px; border-bottom: 0; }
+
+.btn { border-radius: 0; border: 1px solid var(--accent); font: 400 1.05rem/1 var(--font-caps); letter-spacing: .2em; text-transform: lowercase; }
+.btn-primary { background: var(--blood); border-color: var(--accent); color: var(--ink); }
+.btn-primary:hover { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.btn-ghost { color: var(--accent); }
+.btn-ghost:hover { background: var(--accent); color: var(--paper); }
+
+.section + .section { border-top: 1px solid var(--line); }
+
+/* Header */
+.site-header.scrolled { background: rgba(18, 10, 11, .93); border-bottom-color: var(--line); box-shadow: none; }
+.logo { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; letter-spacing: .04em; text-transform: none; color: var(--accent); }
+.site-nav a { font-family: var(--font-caps); font-weight: 400; font-size: 1rem; letter-spacing: .25em; text-transform: lowercase; color: var(--ink-soft); }
+.site-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Hero: a sigil of circles and a diamond around a gilded logo */
+.hero { background: radial-gradient(ellipse 60% 55% at 50% 47%, #2a1215 0%, var(--paper) 70%); }
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 47%;
+  border-radius: 50%;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+.hero::before { width: min(88vmin, 760px); aspect-ratio: 1; border: 1px dashed rgba(184, 145, 63, .45); animation: hh-turn 160s linear infinite; }
+.hero::after { width: min(74vmin, 640px); aspect-ratio: 1; border: 1px solid rgba(184, 145, 63, .3); box-shadow: 0 0 0 10px rgba(18, 10, 11, 0), 0 0 0 11px rgba(184, 145, 63, .18); }
+@keyframes hh-turn { to { rotate: 360deg; } }
+.hero-frame {
+  inset: auto;
+  left: 50%;
+  top: 47%;
+  width: min(52vmin, 450px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  rotate: 45deg;
+  border: 1px solid rgba(184, 145, 63, .35);
+}
+.hero-frame::after { inset: 8px; border-color: rgba(184, 145, 63, .18); }
+.hero-logo { filter: drop-shadow(0 0 22px rgba(184, 145, 63, .35)); }
+.hero-logo img {
+  object-position: -99999px 0;
+  background: linear-gradient(180deg, #f0d896 0%, #b8913f 52%, #6d4e19 100%);
+  -webkit-mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+  mask: url("../../Images/logo-full-dark.png") center / contain no-repeat;
+}
+.hero-sub { font-family: var(--font-caps); font-style: normal; font-size: 1.2rem; letter-spacing: .25em; text-transform: lowercase; color: var(--ink-soft); }
+.scroll-cue { border-color: var(--accent); }
+.scroll-cue span { background: var(--accent); }
+
+/* Music */
+.cover { border: 1px solid var(--accent); outline: 1px solid rgba(184, 145, 63, .45); outline-offset: 6px; }
+.feature-release > .cover { box-shadow: 0 30px 70px -30px #000; }
+.cover img { filter: sepia(.35) contrast(1.05); }
+.feature-body h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 4.8vw, 3.2rem); line-height: 1.1; color: var(--accent); }
+.tracklist { border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.tracklist li::before { font-family: var(--font-caps); content: counter(track, upper-roman) "."; width: 2.6em; color: var(--accent); }
+.chip { border-color: var(--accent); border-radius: 0; color: var(--accent); font: 400 .95rem/1 var(--font-caps); letter-spacing: .2em; text-transform: lowercase; }
+.chip:hover { background: var(--accent); color: var(--paper); }
+.release-grid { border-top: 1px solid var(--accent); box-shadow: inset 0 4px 0 -3px var(--accent); }
+.release h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; letter-spacing: 0; text-transform: none; color: var(--accent); }
+
+/* Tour */
+.shows { border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.shows-empty { font-size: 1.2rem; }
+
+/* About */
+.about-text .lead { font-family: var(--font-body); }
+.about-text .lead::first-letter { font-family: var(--font-display); font-weight: 400; color: var(--accent); font-style: normal; }
+.members { border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.members li + li { border-top-color: var(--line); }
+.member-name { font-family: var(--font-caps); font-weight: 400; font-size: 1.05rem; letter-spacing: .14em; text-transform: none; }
+.member-icon { color: var(--accent); }
+
+/* Contact */
+.signup input { border: 1px solid var(--line); border-radius: 0; background: var(--card); }
+.contact-list { border: 1px solid var(--accent); outline-color: rgba(184, 145, 63, .3); background: var(--card); }
+.contact-list h3 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; letter-spacing: 0; text-transform: none; color: var(--accent); }
+.contact-list dt { font-family: var(--font-caps); font-weight: 400; font-size: .95rem; letter-spacing: .2em; text-transform: lowercase; }
+.contact-list a:hover { color: var(--accent); }
+
+/* Footer: gilded logo */
+.site-footer { background: #0a0506; border-top: 1px solid var(--line); }
+.footer-logo {
+  object-position: -99999px 0;
+  background: linear-gradient(180deg, #f0d896, #8a6a2c);
+  -webkit-mask: url("../../Images/logo-full-light.png") center / contain no-repeat;
+  mask: url("../../Images/logo-full-light.png") center / contain no-repeat;
+}
+.socials a { font: 400 1rem/1 var(--font-caps); letter-spacing: .2em; text-transform: lowercase; }
+.socials a:hover { color: var(--accent); }

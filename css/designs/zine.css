@@ -75,8 +75,9 @@ h2 { font-size: clamp(2.4rem, 10vw, 6.5rem); letter-spacing: -.02em; line-height
   padding-block: 12px;
   border-bottom: 3px solid var(--accent);
   box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  /* keeps the mobile menu positioned inside the header (like the other designs) */
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
 }
 .logo { font-family: var(--font-display); font-weight: 400; letter-spacing: .06em; }
 .site-nav a { font-family: var(--font-body); color: #f2efe8; padding: 2px 6px; }

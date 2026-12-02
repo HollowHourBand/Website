@@ -1,0 +1,148 @@
+/* ==========================================================
+   Design: BLUEPRINT
+   A technical drawing, for "progressive" as in precise: blueprint
+   blue with a white grid, a white line-drawn logo, centre lines,
+   dashed boxes, a drawing title block and yellow notes.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Sans+Condensed:wght@500;700&display=swap");
+
+:root {
+  --paper: #0f3b73;
+  --paper-alt: transparent;
+  --card: rgba(255, 255, 255, .05);
+  --ink: #e8f1ff;
+  --ink-soft: #c2d6f2;
+  --muted: #8fb0da;
+  --line: rgba(232, 241, 255, .35);
+  --accent: #ffd166;          /* yellow pencil notes */
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Mono", Consolas, monospace;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.75;
+  counter-reset: sec;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+}
+body::after { display: none; }
+::selection { background: var(--accent); color: var(--paper); }
+
+h1, h2, h3 { font-weight: 700; }
+h2 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: .12em; }
+
+/* Section numbers like drawing sheet references */
+.section { counter-increment: sec; }
+.section h2::before {
+  content: "SEC. " counter(sec, decimal-leading-zero) " /";
+  display: block;
+  font: 500 .8rem/1 var(--font-body);
+  letter-spacing: .2em;
+  color: var(--accent);
+  margin-bottom: .8rem;
+}
+.eyebrow { font-family: var(--font-body); font-weight: 500; letter-spacing: .2em; color: var(--muted); }
+.eyebrow::before { content: "// "; }
+.section-head { text-align: left; }
+
+/* Ornament: a dimension line with end ticks */
+.ornament { margin: 1rem 0 0; max-width: 240px; color: var(--line); }
+.ornament::before,
+.ornament::after { height: 9px; border: 0; border-top: 1px solid; border-left: 1px solid; }
+.ornament::after { border-left: 0; border-right: 1px solid; }
+.ornament svg { color: var(--accent); }
+
+.btn { border-radius: 0; border: 1px solid var(--ink); font: 500 .78rem/1 var(--font-body); letter-spacing: .16em; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn-primary:hover { background: transparent; color: var(--accent); }
+.btn-ghost { border-style: dashed; }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); border-style: solid; }
+
+.section + .section { border-top: 1px dashed var(--line); }
+
+/* Header */
+.site-header.scrolled { background: rgba(15, 59, 115, .94); border-bottom: 1px solid var(--line); box-shadow: none; }
+.logo { font-family: var(--font-body); font-weight: 700; letter-spacing: .2em; }
+.site-nav a { font-family: var(--font-body); font-weight: 500; color: var(--ink-soft); }
+.site-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Hero: centre lines, a dashed sheet border and a title block */
+.hero { background: transparent; }
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero::before { left: 50%; top: 0; bottom: 0; border-left: 1px dashed rgba(232, 241, 255, .25); }
+.hero::after { top: 46%; left: 0; right: 0; border-top: 1px dashed rgba(232, 241, 255, .25); }
+.hero-frame { border: 1px solid var(--line); }
+.hero-frame::after {
+  content: "HOLLOW HOUR · DWG. HH-001 · SCALE 1:1";
+  inset: auto 0 0 auto;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  padding: 8px 14px;
+  font: 500 11px/1.2 var(--font-body);
+  letter-spacing: .15em;
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+.hero-logo img { filter: invert(1); }
+.hero-sub { font-family: var(--font-body); font-style: normal; font-size: 1rem; color: var(--accent); }
+.hero-sub::before { content: "NOTE: "; color: var(--muted); }
+.scroll-cue { border-color: var(--ink-soft); }
+.scroll-cue span { background: var(--ink-soft); }
+@media (max-width: 720px) { .hero-frame::after { font-size: 9px; padding: 6px 8px; } }
+
+/* Music */
+.cover { border: 1px solid var(--ink); outline: 1px dashed var(--line); outline-offset: 10px; }
+.feature-release > .cover { box-shadow: none; }
+.cover img { filter: grayscale(1) contrast(1.05); mix-blend-mode: luminosity; opacity: .92; }
+.feature-body h3 { text-transform: uppercase; letter-spacing: .06em; }
+.feature-body .eyebrow { color: var(--accent); }
+.tracklist { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.tracklist li { font-size: .9rem; }
+.tracklist li::before { font-family: var(--font-body); color: var(--accent); }
+.feature-body .credits { font-style: italic; font-size: .85rem; }
+.chip { border: 1px dashed var(--ink); border-radius: 0; font-family: var(--font-body); font-weight: 500; }
+.chip:hover { background: var(--accent); color: var(--paper); border: 1px solid var(--accent); }
+.release-grid { border-top: 1px solid var(--line); box-shadow: none; }
+.release h3 { font-family: var(--font-display); }
+.release p { font-style: normal; font-size: .85rem; }
+
+/* Tour */
+.shows { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.shows-empty { text-align: left; font-style: normal; color: var(--ink-soft); }
+
+/* About */
+.about-text .lead { font-family: var(--font-display); font-style: normal; font-weight: 500; }
+.about-text .lead::first-letter { color: var(--accent); }
+.members { border: 1px solid var(--ink); background: var(--card); }
+.members li { padding: 14px 16px; }
+.members li + li { border-top: 1px dashed var(--line); }
+.member-name { font-family: var(--font-body); font-weight: 700; font-size: .85rem; letter-spacing: .12em; }
+.member-role { font-style: normal; font-size: .85rem; color: var(--accent); }
+
+/* Contact */
+.signup input { border: 1px solid var(--ink); border-radius: 0; background: var(--card); font-family: var(--font-body); }
+.signup input::placeholder { font-style: normal; }
+.form-note { font-style: normal; }
+.contact-list { border: 1px dashed var(--ink); outline: 0; background: var(--card); }
+.contact-list h3 { letter-spacing: .14em; }
+.contact-list dt { font-family: var(--font-body); color: var(--accent); }
+.contact-list a { border-color: var(--line); }
+
+/* Footer */
+.site-footer { background: #0a2a52; border-top: 1px solid var(--line); }
+.socials a { font-family: var(--font-body); }
+.socials a:hover { color: var(--accent); }
+.copyright { font-style: normal; }

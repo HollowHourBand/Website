@@ -1,0 +1,148 @@
+/* ==========================================================
+   Design: ASTRAL
+   Cosmic prog: a deep-navy starfield with a purple nebula,
+   planet orbits circling a glowing white logo, thin wide-spaced
+   geometric capitals, soft glass panels and starlight gradients.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Manrope:wght@300;400;600&display=swap");
+
+:root {
+  --paper: #070b1d;
+  --paper-alt: transparent;
+  --card: rgba(255, 255, 255, .045);
+  --ink: #e6ebff;
+  --ink-soft: #aab4dd;
+  --muted: #7682b0;
+  --line: rgba(170, 180, 221, .2);
+  --accent: #a9bbff;          /* starlight */
+  --violet: #c49bff;
+  --font-display: "Josefin Sans", "Futura", sans-serif;
+  --font-body: "Manrope", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  font-size: 17px;
+  font-weight: 300;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1px 1px at 23px 37px, #fff, transparent),
+    radial-gradient(1px 1px at 141px 89px, rgba(255, 255, 255, .7), transparent),
+    radial-gradient(1.5px 1.5px at 207px 163px, #fff, transparent),
+    radial-gradient(1px 1px at 61px 211px, rgba(255, 255, 255, .55), transparent),
+    radial-gradient(1px 1px at 251px 29px, rgba(255, 255, 255, .8), transparent),
+    radial-gradient(1px 1px at 97px 131px, rgba(169, 187, 255, .9), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(120, 70, 200, .18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 70%, rgba(60, 90, 220, .14), transparent 70%);
+  background-size: 270px 270px, 270px 270px, 270px 270px, 270px 270px, 270px 270px, 270px 270px, 100% 100%, 100% 100%;
+}
+body::after { display: none; }
+::selection { background: var(--violet); color: var(--paper); }
+
+h1, h2, h3 { font-weight: 300; }
+h2 { font-size: clamp(1.8rem, 4.6vw, 2.9rem); letter-spacing: .4em; margin-right: -.4em; }
+h3 { font-weight: 400; }
+.eyebrow { font-family: var(--font-body); font-weight: 600; letter-spacing: .35em; color: var(--violet); }
+.ornament { color: var(--accent); max-width: 200px; }
+.ornament::before,
+.ornament::after { height: 1px; border: 0; background: linear-gradient(90deg, transparent, currentColor); }
+.ornament::after { background: linear-gradient(90deg, currentColor, transparent); }
+.ornament svg circle { display: none; }
+
+.btn { border-radius: 999px; border: 1px solid var(--line); font: 600 .74rem/1 var(--font-display); letter-spacing: .3em; }
+.btn-primary { background: linear-gradient(90deg, var(--accent), var(--violet)); border-color: transparent; color: var(--paper); }
+.btn-primary:hover { background: #fff; border-color: #fff; }
+.btn-ghost { color: var(--ink); background: rgba(255, 255, 255, .04); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+
+.section + .section { border-top: 0; }
+
+/* Header */
+.site-header.scrolled { background: rgba(7, 11, 29, .8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom-color: var(--line); box-shadow: none; }
+.logo { font-family: var(--font-display); font-weight: 400; letter-spacing: .45em; font-size: .9rem; }
+.site-nav a { font-family: var(--font-display); font-weight: 400; letter-spacing: .35em; color: var(--ink-soft); }
+.site-nav a:hover { color: #fff; border-bottom-color: var(--violet); }
+
+/* Hero: orbits around a glowing logo */
+.hero { background: transparent; }
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 46%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::before {
+  width: min(120vw, 1300px);
+  height: min(34vw, 380px);
+  translate: -50% -50%;
+  rotate: -14deg;
+  border: 1px solid rgba(169, 187, 255, .28);
+}
+.hero::after {             /* second orbit, with a small planet on it */
+  width: min(92vw, 980px);
+  height: min(48vw, 520px);
+  translate: -50% -50%;
+  rotate: 22deg;
+  border: 1px solid rgba(196, 155, 255, .22);
+  background: radial-gradient(circle at 92% 30%, var(--violet) 0 6px, rgba(196, 155, 255, .35) 7px, transparent 16px);
+}
+.hero-frame {
+  inset: auto;
+  left: 50%;
+  top: 46%;
+  width: min(70vmin, 600px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(120, 140, 255, .2) 0%, rgba(120, 90, 220, .08) 40%, transparent 70%);
+}
+.hero-frame::after { display: none; }
+.hero-logo img { filter: invert(1) drop-shadow(0 0 24px rgba(169, 187, 255, .55)); }
+.hero-sub { font-family: var(--font-display); font-style: normal; font-weight: 300; font-size: clamp(.9rem, 2vw, 1.1rem); letter-spacing: .35em; text-transform: uppercase; color: var(--ink-soft); }
+.scroll-cue { border-color: var(--ink-soft); }
+.scroll-cue span { background: var(--ink-soft); }
+
+/* Music */
+.cover { border: 0; border-radius: 10px; }
+.feature-release > .cover { box-shadow: 0 0 0 1px var(--line), 0 0 70px -10px rgba(140, 130, 255, .45); }
+.feature-body h3 { font-family: var(--font-display); font-weight: 300; font-size: clamp(1.9rem, 4.2vw, 2.8rem); letter-spacing: .04em; }
+.tracklist { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.tracklist li::before { font-family: var(--font-body); color: var(--violet); }
+.feature-body .credits { font-style: normal; }
+.chip { border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-display); font-weight: 400; letter-spacing: .25em; }
+.chip:hover { background: linear-gradient(90deg, var(--accent), var(--violet)); color: var(--paper); border-color: transparent; }
+.release-grid { border-top: 1px solid var(--line); box-shadow: none; }
+.release h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: .25em; }
+.release p { font-style: normal; color: var(--violet); }
+
+/* Tour */
+.shows { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.shows-empty { font-style: normal; }
+
+/* About */
+.about-text .lead { font-family: var(--font-display); font-style: normal; font-weight: 300; font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.35; }
+.about-text .lead::first-letter { float: none; font: inherit; margin: 0; color: var(--violet); }
+.members { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 6px 20px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.members li + li { border-top-color: var(--line); }
+.member-name { font-family: var(--font-display); font-weight: 400; letter-spacing: .25em; font-size: .85rem; }
+.member-role { font-style: normal; }
+.member-icon { color: var(--accent); filter: drop-shadow(0 0 6px rgba(169, 187, 255, .6)); }
+
+/* Contact */
+.signup input { border: 1px solid var(--line); border-radius: 999px; background: var(--card); padding-inline: 1.3em; }
+.signup input::placeholder { font-style: normal; }
+.form-note { font-style: normal; }
+.contact-list { border: 1px solid var(--line); outline: 0; border-radius: 18px; background: var(--card); }
+.contact-list h3 { font-weight: 300; letter-spacing: .35em; }
+.contact-list dt { font-family: var(--font-body); color: var(--violet); }
+.contact-list a { border-color: var(--line); }
+
+/* Footer */
+.site-footer { background: rgba(0, 0, 0, .35); border-top: 1px solid var(--line); }
+.footer-logo { filter: drop-shadow(0 0 14px rgba(169, 187, 255, .4)); }
+.socials a { font-family: var(--font-display); font-weight: 400; }
+.copyright { font-style: normal; }

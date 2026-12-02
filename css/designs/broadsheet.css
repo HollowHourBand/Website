@@ -1,0 +1,138 @@
+/* ==========================================================
+   Design: BROADSHEET
+   An old newspaper front page: newsprint grey, the logo as the
+   masthead with a dateline under it, bold condensed headlines,
+   text set in ruled columns, grainy halftone photos, a red stamp.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap");
+
+:root {
+  --paper: #ece8df;
+  --paper-alt: #ece8df;
+  --card: #f6f3ec;
+  --ink: #161616;
+  --ink-soft: #2e2e2e;
+  --muted: #666;
+  --line: #161616;
+  --accent: #b3261e;          /* red stamp */
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Old Standard TT", Georgia, serif;
+  --container: 1180px;
+}
+
+body { font-size: 17px; line-height: 1.55; }
+body::after { opacity: .12; }
+
+h1, h2, h3 { font-weight: 700; }
+h2 { font-size: clamp(2.4rem, 6.5vw, 4.8rem); letter-spacing: .01em; line-height: .95; }
+.eyebrow { font-family: var(--font-body); font-weight: 700; font-style: italic; font-size: .95rem; letter-spacing: .02em; text-transform: none; color: var(--accent); }
+.section-head { text-align: left; border-top: 4px solid var(--ink); padding-top: 12px; box-shadow: inset 0 7px 0 -6px var(--ink); }
+.ornament { display: none; }
+
+.btn { border-radius: 0; border: 1px solid var(--ink); font: 600 .85rem/1 var(--font-display); letter-spacing: .14em; }
+
+.section + .section { border-top: 0; }
+.section { padding: clamp(56px, 8vw, 96px) 0; }
+
+/* Header: a plain printed strip */
+.site-header,
+.site-header.scrolled { background: var(--paper); border-bottom: 3px double var(--ink); box-shadow: none; padding-block: 12px; }
+.logo { font-family: var(--font-display); font-weight: 700; letter-spacing: .14em; }
+.site-nav a { font-family: var(--font-display); font-weight: 500; font-size: .85rem; letter-spacing: .14em; color: var(--ink); }
+.site-nav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+/* Hero: the front page. Logo as masthead, dateline between rules, a stamp */
+.hero { background: var(--paper); }
+.hero-frame { inset: 96px var(--gutter) 28px; border: 0; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+.hero-frame::after { inset: 6px 0; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.hero-content { max-width: 900px; }
+.hero-sub {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(.8rem, 1.8vw, 1rem);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: .6em 0;
+}
+.hero::after {
+  content: "PROG METAL · DK";
+  position: absolute;
+  right: clamp(24px, 9vw, 140px);
+  top: clamp(120px, 20vh, 200px);
+  width: 118px;
+  height: 118px;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border: 4px double var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 700 .95rem/1.15 var(--font-display);
+  letter-spacing: .12em;
+  text-align: center;
+  rotate: 14deg;
+  opacity: .85;
+}
+.scroll-cue { display: none; }
+@media (max-width: 720px) { .hero::after { width: 70px; height: 70px; font-size: .58rem; padding: 8px; top: 112px; right: 10px; } }
+
+/* Music: newspaper photo + story in two columns */
+.cover { border: 1px solid var(--ink); }
+.feature-release { align-items: start; }
+.feature-release > .cover { box-shadow: none; }
+.cover img { filter: grayscale(1) contrast(1.25) brightness(1.05); }
+.feature-body h3 { font-size: clamp(2rem, 4.6vw, 3.2rem); text-transform: uppercase; line-height: 1; }
+.feature-body > p:not(.eyebrow):not(.credits) { text-align: justify; hyphens: auto; }
+.feature-body > p:not(.eyebrow):not(.credits)::first-letter { float: left; font: 700 3.1em/.85 var(--font-display); margin: .05em .08em 0 0; }
+.tracklist { column-rule: 1px solid var(--ink); border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.tracklist li::before { font-family: var(--font-display); color: var(--ink); }
+.feature-body .credits { font-size: .9rem; }
+.chip { border: 1px solid var(--ink); border-radius: 0; font-family: var(--font-display); font-weight: 500; letter-spacing: .14em; }
+.release-grid { justify-content: flex-start; border-top: 4px solid var(--ink); }
+.release { text-align: left; }
+.release h3 { font-family: var(--font-display); }
+.release p { font-style: italic; }
+
+/* Tour */
+.shows-empty { text-align: left; font-size: 1.15rem; }
+
+/* About: bio in three ruled columns, members as a box score */
+.about { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 36px; }
+.about-text { columns: 3 260px; column-gap: 32px; column-rule: 1px solid var(--ink); }
+.about-text .eyebrow,
+.about-text h2,
+.about-text .lead { column-span: all; }
+.about-text h2 { border-top: 4px solid var(--ink); padding-top: 12px; box-shadow: inset 0 7px 0 -6px var(--ink); }
+.about-text p { text-align: justify; hyphens: auto; max-width: none; }
+.about-text .lead { font-style: italic; font-size: clamp(1.3rem, 2.6vw, 1.7rem); border-bottom: 1px solid var(--ink); padding-bottom: 1rem; margin-bottom: 1.4rem; }
+.about-text .lead::first-letter { float: none; font: inherit; margin: 0; }
+.members { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.members li { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 14px 14px 0; }
+.members li + li { border-top: 0; border-left: 1px solid var(--ink); padding-left: 14px; }
+.member-icon-cell { width: auto; }
+.member-name { flex: none; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: .06em; }
+.member-role { text-align: left; }
+@media (max-width: 720px) {
+  .members { grid-template-columns: 1fr 1fr; }
+  .members li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .members li:nth-child(n+3) { border-top: 1px solid var(--ink); }
+}
+
+/* Contact: classified ad */
+.contact h2 { border-top: 4px solid var(--ink); padding-top: 12px; box-shadow: inset 0 7px 0 -6px var(--ink); }
+.signup input { border: 1px solid var(--ink); border-radius: 0; }
+.contact-list { border: 2px solid var(--ink); outline: 0; padding: 0 0 24px; background: var(--card); }
+.contact-list h3 { background: var(--ink); color: var(--paper); padding: 10px 20px; font-family: var(--font-display); font-weight: 700; letter-spacing: .2em; margin: 0; }
+.contact-list dl { padding: 0 20px; }
+.contact-list dt { font-family: var(--font-display); font-weight: 500; color: var(--accent); }
+
+/* Footer: printed imprint at the bottom of the page */
+.site-footer { background: var(--paper); color: var(--ink); border-top: 4px double var(--ink); padding: 40px 0 28px; }
+.footer-logo { filter: invert(1); height: 90px; }
+.socials a { color: var(--ink); font-family: var(--font-display); font-weight: 500; }
+.socials a:hover { color: var(--accent); }
+.copyright { color: var(--muted); }
