@@ -107,6 +107,8 @@ window.SITE_CONTENT = {
       "Today, singer Jonas is the only original member left. He has recently been joined by Daniele on guitar, Josh on bass and Rasmus on drums — a new lineup ready for the next chapter of Hollow Hour.",
     ],
     // Band members, shown as a list next to the bio. Remove all lines to hide it.
+    // Full names are allowed HERE ONLY (keep each member on one line like below).
+    // Everywhere else on the site, use first names.
     members: [
       { name: "Jonas",   role: "Vocals" },
       { name: "Daniele", role: "Guitar" },

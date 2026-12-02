@@ -1,0 +1,39 @@
+#!/bin/sh
+# Privacy check for commit messages: no email addresses (except noreply /
+# placeholders) and no member full names. See "Privacy" in CLAUDE.md.
+
+msg_file="$1"
+fail=0
+
+emails=$(grep -v '^#' "$msg_file" \
+  | grep -E -i -o '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' \
+  | grep -v -E -i '@(example\.com|yourband\.com|users\.noreply\.github\.com|anthropic\.com)$')
+if [ -n "$emails" ]; then
+  echo "PRIVACY: the commit message contains an email address: $emails"
+  fail=1
+fi
+
+member_line='name:[[:space:]]*"[^"]*"[[:space:]]*,[[:space:]]*role:'
+full_names=$(git show :content/content.js 2>/dev/null \
+  | grep -E "$member_line" \
+  | sed -E 's/.*name:[[:space:]]*"([^"]*)".*/\1/' \
+  | tr -d '\r' \
+  | grep ' ')
+msg_lc=$(grep -v '^#' "$msg_file" | tr 'A-Z' 'a-z')
+OLDIFS=$IFS; IFS='
+'
+for n in $full_names; do
+  n_lc=$(printf '%s' "$n" | tr 'A-Z' 'a-z')
+  case "$msg_lc" in
+    *"$n_lc"*)
+      echo "PRIVACY: the commit message contains the full name '$n'. Use first names only."
+      fail=1 ;;
+  esac
+done
+IFS=$OLDIFS
+
+if [ "$fail" -ne 0 ]; then
+  echo "Commit blocked by .githooks/commit-msg."
+  exit 1
+fi
+exit 0

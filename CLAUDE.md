@@ -66,6 +66,37 @@ headings. Footer is a black band with the cream logo.
   empty), so it only shows a thank-you message.
 - Never invent band facts; leave things out and say what's missing.
 
+## Privacy (strict, the repo and site are public)
+
+The band wants **no personal data** in this repository, its Git history or the
+published site, now or in the future. Before every commit and push:
+
+- **Git identity:** commits must use the GitHub noreply email
+  (`<id>+<username>@users.noreply.github.com`), never a real address. Check with
+  `git config user.email`. Never commit with a personal email, even once: removing it
+  later means rewriting history.
+- **Files:** no private email addresses, phone numbers, home addresses, or paths
+  from anyone's computer (Windows/Mac user folders, AppData, temp or scratchpad
+  folders). Public band contact (Facebook page, a band booking email if they create
+  one) is fine.
+- **Names:** band members' **full names are allowed only in the member list**
+  (`about.members[].name` in `content/content.js`). Everywhere else (bio text, other
+  content, docs such as this file, code comments, commit messages, the Git author
+  name) use first names only, or none. Credits for outside people who are publicly
+  credited on the album (e.g. producers) are fine.
+- **Images:** check new photos/artwork for metadata (EXIF/XMP: GPS location, camera
+  owner, author names, file paths) and strip it before committing.
+- **Config/tool files** (e.g. `.claude/launch.json`, scripts) must use relative paths only.
+- **Outside services:** never put personal details in requests, URLs or forms.
+- **Automatic check:** `.githooks/commit-msg` blocks commit messages containing email
+  addresses or member full names. `.githooks/pre-commit` blocks commits with a non-noreply email,
+  added email addresses/local paths, photos with GPS data, or a member's full name
+  (as written in the member list) appearing anywhere outside that list or as the Git
+  author name. It can't catch a last name used on its own, so check that by hand. Enable it in every
+  clone with `git config core.hooksPath .githooks` (check it's set before committing).
+  Don't bypass it with `--no-verify`; fix the problem instead.
+- If personal data is ever found in history, stop and tell the user before pushing.
+
 ## Working conventions
 
 - The user is a band member and not a web developer: explain things plainly.
