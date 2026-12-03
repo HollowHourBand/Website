@@ -80,7 +80,9 @@ then open http://localhost:8080/ (Ctrl+C to stop).
 
 - `tools/serve.ps1`: the local preview server above.
 - `tools/build-logo.ps1`: rebuilds the logo files in `Images/` from the original
-  `Images/LOGO.png` by writing "HOLLOW HOUR" into the gap of the H. Run it without
+  `Images/LOGO.png`: cleans it into a smooth, solid shape, makes the left and right
+  sides exact mirror images, and writes "HOLLOW HOUR" into the gap of the H.
+  Afterwards run `tools/build-stone-logo.ps1` to update the 3D/stone versions. Run it without
   options for a preview (`Images/preview.png`), add `-Final` to overwrite the logo
   files. Options at the top of the script change the font, text and size.
 

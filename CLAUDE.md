@@ -76,9 +76,21 @@ headings. Footer is a black band with the cream logo.
 
 - `Images/LOGO.png` is the band's original artwork (split H, empty middle). Don't edit it.
 - `tools/build-logo.ps1` generates `Images/logo-full-dark.png` (used on the site),
-  `logo-full-light.png` (footer) and `logo-full-white-bg.png` by writing
-  "HOLLOW HOUR" (Times New Roman Bold, filled with the H's own stitch texture) into
-  the gap. Run without `-Final` to get a preview first. Uses System.Drawing.
+  `logo-full-light.png` (footer) and `logo-full-white-bg.png`. Since Dec 2026 it
+  cleans the embroidered artwork into a solid black shape (at 4x: fills light
+  stitch gaps, removes specks, smooths edges), mirrors each half of the H (top and
+  bottom have their own centre line in the artwork) so left and right are exactly
+  symmetric, gives both halves the same width, centres them, and writes
+  "HOLLOW HOUR" (Times New Roman Bold, solid) into the gap, centred and not
+  mirrored. The bottom H's outer hanging leaves come from the artwork's RIGHT side
+  (only there are they attached to the bar), everything else from the left
+  (`-BottomSides`, `-SideZone`). `-Erase` lists small touch-up areas made
+  paper-coloured (left side, mirrored automatically, edges re-rounded); by default
+  it removes a thin "string" between two of those leaves. Options: `-Mirror left|right|none`, `-Close`,
+  `-Smooth`, `-MinHole`, and `-Textured` for the old embroidered look. Run without
+  `-Final` to get a preview first. Uses System.Drawing + an inline C# routine.
+  After changing the logo, rerun `tools/build-stone-logo.ps1` so the 3D/stone
+  versions match.
 - **3D / stone logo versions (design preview only):** `tools/build-stone-logo.ps1`
   renders 3D chiselled versions of `logo-full-dark.png` to `Images/logo-stone-*.png`
   (granite, marble, obsidian, sandstone, slate tablet, gilded limestone tablet) and
